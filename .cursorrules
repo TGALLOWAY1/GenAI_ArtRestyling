@@ -1,0 +1,14 @@
+## Project Specification
+- Always reference and strictly follow the requirements in `Project_Spec_MAIN.md`
+- Before making any code changes, read the project specification document
+- Ensure all implementations align with the specified architecture, patterns, and requirements
+- If there are conflicts between the spec and other instructions, prioritize the spec
+
+## Code Standards
+- Follow the coding standards and patterns defined in `Project_Spec_MAIN.md`
+- Maintain consistency with existing code structure as specified
+- Use the technologies and frameworks specified in the project spec
+
+## Validation
+- Before completing any task, verify that the implementation matches the project specification
+- Flag any potential deviations from the spec for review

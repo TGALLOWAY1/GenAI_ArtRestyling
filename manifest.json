@@ -1,0 +1,114 @@
+{
+  "images": [
+    {
+      "id": "burnt 1",
+      "type": "hero",
+      "path": "/uploads/burnt 1.jpg",
+      "tags": [
+        "hero",
+        "default"
+      ],
+      "createdAt": 1759254959187
+    },
+    {
+      "id": "burnt 2",
+      "type": "hero",
+      "path": "/uploads/burnt 2.jpg",
+      "tags": [
+        "hero",
+        "default"
+      ],
+      "createdAt": 1759254959187
+    },
+    {
+      "id": "burnt 3",
+      "type": "hero",
+      "path": "/uploads/burnt 3.jpg",
+      "tags": [
+        "hero",
+        "default"
+      ],
+      "createdAt": 1759254959187
+    },
+    {
+      "id": "fire 1",
+      "type": "hero",
+      "path": "/uploads/fire 1.jpg",
+      "tags": [
+        "hero",
+        "default"
+      ],
+      "createdAt": 1759254959187
+    },
+    {
+      "id": "fire 2",
+      "type": "hero",
+      "path": "/uploads/fire 2.jpg",
+      "tags": [
+        "hero",
+        "default"
+      ],
+      "createdAt": 1759254959187
+    },
+    {
+      "id": "fire 3",
+      "type": "hero",
+      "path": "/uploads/fire 3.jpg",
+      "tags": [
+        "hero",
+        "default"
+      ],
+      "createdAt": 1759254959187
+    },
+    {
+      "id": "d4826ffd-8a41-4258-b9f9-0089555e9d53",
+      "type": "hero",
+      "path": "/uploads/d4826ffd-8a41-4258-b9f9-0089555e9d53.jpg",
+      "tags": [
+        "hero"
+      ],
+      "createdAt": 1759258001841
+    },
+    {
+      "id": "ef01e8db-5d4f-4d16-8755-f955a12d4409",
+      "type": "hero",
+      "path": "/uploads/ef01e8db-5d4f-4d16-8755-f955a12d4409.jpg",
+      "tags": [
+        "hero"
+      ],
+      "createdAt": 1759258351226
+    },
+    {
+      "id": "49fc32f3-f26d-4b49-ae98-384053df3008",
+      "type": "hero",
+      "path": "/uploads/49fc32f3-f26d-4b49-ae98-384053df3008.jpg",
+      "tags": [
+        "hero"
+      ],
+      "createdAt": 1759259065648
+    },
+    {
+      "id": "b350fe1b-36e7-4a97-91ef-c438c0d2bf9d",
+      "type": "hero",
+      "path": "/uploads/b350fe1b-36e7-4a97-91ef-c438c0d2bf9d.jpg",
+      "tags": [
+        "hero"
+      ],
+      "createdAt": 1759259562326
+    },
+    {
+      "id": "var_1759262929665_1c17c4",
+      "type": "variant",
+      "parentId": "burnt 1",
+      "path": "/uploads/var_1759262929665_1c17c4.png",
+      "createdAt": 1759263059439
+    },
+    {
+      "id": "var_1759262929666_b6728f",
+      "type": "variant",
+      "parentId": "burnt 1",
+      "path": "/uploads/var_1759262929666_b6728f.png",
+      "createdAt": 1759263059441
+    }
+  ]
+}
