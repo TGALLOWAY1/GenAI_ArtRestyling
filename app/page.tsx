@@ -1,7 +1,6 @@
-import { readManifest } from "@/lib/store";
-import GalleryPage from "./gallery-page";
+import { redirect } from "next/navigation";
 
-export default async function Home() {
-  const manifest = await readManifest();
-  return <GalleryPage images={manifest.images} />;
+export default function Home() {
+  // Redirect to lab page - this is our simplified single-page app
+  redirect('/lab');
 }

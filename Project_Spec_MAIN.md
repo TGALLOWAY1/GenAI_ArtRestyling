@@ -1,418 +1,372 @@
-# 0) Goal (what “done” means)
+# 🧠 Project Spec — GenAI Artwork Web App
 
-* Upload a **hero** drawing → generate **4–8 variants** that **keep style** (lines, palette, vibe) but **change form/details** (new silhouette/anatomy).
-* Runs **locally** with **ComfyUI** (SDXL + IP-Adapter; optional ControlNet Lineart).
-* One Next.js app with **three endpoints** and a **Lab page** to test parameters quickly.
-* “Draft” speed mode (LCM/Lightning 2–4 steps) + optional “Refine”.
+## 0) Goal (Definition of Done)
 
----
+A local-first AI art platform that:
 
-# 1) Tech choices (frozen for MVP)
+1. Lets users **upload abstract “source” drawings**,
+2. **Generate creative variations** that preserve visual style but mutate form,
+3. **Blend images** to create new forms,
+4. Organizes everything by **series** and **tags**,
+5. (Later) Explores **latent creativity** through embeddings, interpolation, and analytics.
 
-* **Next.js (App Router)** for UI + API routes in one repo.
-* **Local disk** storage (dev) → `/public/uploads`.
-* **No DB** (use `manifest.json`).
-* **ComfyUI** (separate local process) with one **saved graph**.
-* **PhotoSwipe** for gallery with lightbox functionality.
+Runs entirely **locally** with **ComfyUI** for image generation.
+All data is file-based (`manifest.json`, `/uploads`), reproducible, and inspectable.
 
 ---
 
-# 2) Project structure (create exactly this)
+## 1) Core Tech Stack (Frozen for MVP)
+
+| Layer          | Choice                                               |
+| -------------- | ---------------------------------------------------- |
+| Framework      | **Next.js (App Router)**                             |
+| Styling/UI     | **Tailwind + shadcn/ui**                             |
+| Gallery        | **react-photo-album** grid + **PhotoSwipe** lightbox |
+| Compare slider | **react-compare-image**                              |
+| Upload         | **react-dropzone**                                   |
+| Storage        | Local disk (`/public/uploads`)                       |
+| Backend        | Next.js API routes                                   |
+| AI Backend     | **ComfyUI** (SDXL + IP-Adapter)                      |
+| No DB          | All metadata lives in `manifest.json`                |
+
+---
+
+## 2) Directory Structure
 
 ```
 /app
-  /page.tsx                 # Gallery + quick actions
-  /lab/page.tsx             # Parameter-tuning test environment
-  /image/[id]/page.tsx      # Compare hero vs variant(s)
-  /api/upload-url/route.ts  # POST: returns local PUT URL
-  /api/upload-complete/route.ts # POST: writes manifest.json
-  /api/generate/route.ts    # POST: calls ComfyUI and saves results
+  /page.tsx                 → Gallery (main)
+  /image/[id]/page.tsx      → Detail / Compare / Edit Series
+  /api/upload/route.ts      → Handle uploads
+  /api/generate/route.ts    → Generate + save variations
+  /api/blend/route.ts       → Generate + save blends
+  /api/series/route.ts      → Set / clear series (batch)
+  /api/tag/route.ts         → Add / remove tags
+  /api/delete/route.ts      → Soft delete
+  /api/restore/route.ts     → Restore from trash
+  /api/generate-preview/route.ts → Temp previews
+  /api/blend-preview/route.ts    → Temp previews for blends
+  /api/commit/route.ts      → Commit previews
 /lib
-  comfy.ts                  # ComfyUI HTTP helpers
-  store.ts                  # read/write manifest.json
-  presets.ts                # shipped presets (2-3)
-/public/uploads/.gitkeep
-/manifest.json              # created at first upload if missing
-.env.local.example          # COMFY_URL, etc.
+  comfy.ts                  → ComfyUI HTTP client
+  store.ts                  → Manifest I/O
+  thumbs.ts                 → Thumbnail creation (Sharp)
+  jobs.ts                   → Temp job helpers
+/public
+  /uploads/                 # Saved images
+    /sources/
+    /variations/
+    /blends/
+  /thumbs/{sm,md}/          # Cached thumbnails
+  /temp/jobs/               # Unsaved previews
+  /trash/                   # Soft-deleted images
+manifest.json
+.env.local.example
 ```
 
 ---
 
-# 3) Environment & prerequisites
-
-* Node 20+, PNPM or NPM.
-* ComfyUI running locally (default `http://127.0.0.1:8188`).
-* SDXL base checkpoint, **IP-Adapter (style)** weights, and **LCM/Lightning** LoRA.
-* (Optional) ControlNet Lineart model + preprocessor.
-
-`.env.local.example`
+## 3) Environment
 
 ```
 COMFY_URL=http://127.0.0.1:8188
 UPLOAD_DIR=public/uploads
 MAX_SIZE_MB=8
 MAX_DIM=2048
-DRAFT_STEPS=4
-REFINE_STEPS=24
 ```
 
----
+Requires:
 
-# 4) ComfyUI: single reusable graph (must-have I/O names)
+* Node 20+, PNPM/NPM
+* ComfyUI running locally
+* Models:
 
-**Models**
-
-* Base: `sdxl_base.safetensors`
-* Speed: `sdxl_lcm_lora.safetensors` (or SDXL-Lightning) — load conditionally for “Draft”
-* IP-Adapter: style variant (e.g., `ip-adapter_sdxl_style.safetensors`)
-* (Optional) ControlNet: `control_v11p_sd15_lineart.pth` (any lineart model you prefer)
-
-**Graph inputs (name them exactly):**
-
-* `source_image` (path or uploaded image)
-* `prompt` (string)
-* `negative_prompt` (string)
-* `steps` (int)
-* `guidance_scale` (float)
-* `denoise_strength` (float 0–1)
-* `seed` (int)
-* `batch_size` (int 1–8)
-* `width` (int)
-* `height` (int)
-* `ip_weight` (float 0.4–1.0)
-* `use_controlnet` (bool)
-* `controlnet_type` (enum: "lineart" or "none")
-* `controlnet_weight` (float 0–1)
-* `speed_mode` (enum: "draft" | "refine")
-
-**Graph behavior**
-
-* If `speed_mode=="draft"`, apply LCM/Lightning LoRA and clamp `steps` to 2–4.
-* If `use_controlnet==true` and `controlnet_type=="lineart"`, run lineart preprocessor on `source_image` and feed ControlNet with `controlnet_weight`.
-* Always pass `source_image` to IP-Adapter (style) with `ip_weight`.
-
-**Graph outputs**
-
-* A list of image files (PNG) written to a disk folder **or** base64 blobs in the response. If Comfy writes files, ensure they land where the Next.js API can copy/read.
-
-> If you want, save/export this graph as `hero_villain_sdxl_ip_style.json` and load it at ComfyUI start. Cursor only needs the **I/O names** above to bind inputs.
+  * `sdxl_base.safetensors`
+  * `ip-adapter_sdxl_style.safetensors`
+  * Optional: `sdxl_lcm_lora.safetensors` (speed)
 
 ---
 
-# 5) Implementation steps (Cursor—do these in order)
-
-## Step 1 — Scaffold app
-
-* Create Next.js (App Router) project.
-* Add `/lib/store.ts`, `/lib/comfy.ts`, `/lib/presets.ts`.
-* Ensure `/public/uploads` exists; create empty `/manifest.json` if missing:
-
-  ```json
-  { "images": [] }
-  ```
-
-## Step 2 — `store.ts` (file-based manifest)
-
-* Implement:
-
-  * `readManifest(): Promise<{images: ImageRec[]}>`
-  * `appendImage(rec: ImageRec): Promise<void>`
-  * `findImage(id: string): Promise<ImageRec | undefined>`
-  * Where `ImageRec = { id, type: 'hero'|'variant', parentId?: string, path, createdAt, params?: any, tags?: string[] }`
-
-## Step 3 — Upload endpoints (local dev)
-
-### `/api/upload-url/route.ts` (POST)
-
-* Input: `{ mime: "image/png"|"image/jpeg" }`
-* Output: `{ url:"/api/_local-put?key=uploads/<uuid>.<ext>", key:"uploads/<uuid>.<ext>" }`
-* `_local-put` simply streams request body to `public/uploads/<uuid>.<ext>`; return 200.
-
-### `/api/upload-complete/route.ts` (POST)
-
-* Input: `{ key, tags?: string[] }`
-* Creates a **hero** record in `manifest.json`:
-
-  ```
-  {
-    id: "hero_<ts_uuid>",
-    type: "hero",
-    path: "/uploads/<uuid>.<ext>",
-    tags: ["hero", ...(tags ?? [])],
-    createdAt: Date.now()
-  }
-  ```
-* Return the record.
-
-## Step 4 — ComfyUI client (`comfy.ts`)
-
-* `runComfy(args)` that:
-
-  1. Builds the request graph JSON (injects the inputs listed above).
-  2. `POST /prompt` → get `prompt_id`.
-  3. Poll `GET /history/{prompt_id}` until complete.
-  4. Return array of image buffers or file paths.
-
-> Make sure it maps **exactly**: `prompt, negative_prompt, steps, guidance_scale, denoise_strength, seed, batch_size, width, height, ip_weight, use_controlnet, controlnet_type, controlnet_weight, speed_mode, source_image`.
-
-## Step 5 — Generate endpoint
-
-### `/api/generate/route.ts` (POST)
-
-* Input:
-
-  ```json
-  {
-    "sourceId":"hero_001",
-    "preset":"villain-spiky",   // optional
-    "params":{
-      "prompt":"villain creature...",
-      "negative_prompt":"text, watermark",
-      "denoise_strength":0.55,
-      "steps":4,
-      "guidance_scale":3.0,
-      "seed":42,
-      "batch_size":4,
-      "width":1024,
-      "height":1024,
-      "ip_weight":0.8,
-      "use_controlnet":true,
-      "controlnet_type":"lineart",
-      "controlnet_weight":0.55,
-      "speed_mode":"draft"      // "refine" for quality
-    }
-  }
-  ```
-* Server action:
-
-  1. Lookup `sourceId` in manifest → get `/public/uploads/...`.
-  2. Call `runComfy({...params, source_image: absolutePath})`.
-  3. Save each output as `/public/uploads/var_<uuid>.png`.
-  4. Append each to manifest as a **variant** with `parentId: sourceId` and `params`.
-* Response:
-
-  ```json
-  { "variants":[ { "id":"var_...", "path":"/uploads/var_....png" }, ... ] }
-  ```
-
-## Step 6 — Presets
-
-`/lib/presets.ts`
+## 4) Data Model (Manifest)
 
 ```ts
-export const PRESETS = {
-  "villain-spiky": {
-    prompt: "villain creature, jagged carapace, asymmetrical horns, fractured silhouette, high-contrast inked shading",
-    negative_prompt: "text, watermark, signature",
-    denoise_strength: 0.56,
-    guidance_scale: 3.0,
-    stepsDraft: 4,
-    stepsRefine: 24,
-    ip_weight: 0.8,
-    controlnet: { enabled: true, type: "lineart", weight: 0.55 }
-  },
-  "villain-shadow": {
-    prompt: "shadow-twisted counterpart, elongated limbs, void gradients, thorn motifs, strong negative space",
-    negative_prompt: "photoreal skin, text",
-    denoise_strength: 0.50,
-    guidance_scale: 2.8,
-    stepsDraft: 4,
-    stepsRefine: 22,
-    ip_weight: 0.85,
-    controlnet: { enabled: false, type: "lineart", weight: 0.0 }
+type ImgRecord = {
+  id: string
+  type: 'source'|'variation'|'blend'
+  parentId?: string
+  blendPeerId?: string
+  path: string
+  width: number
+  height: number
+  createdAt: number
+  series?: string
+  tags?: string[]
+  archived?: boolean
+  params?: {
+    prompt?: string
+    styleLock?: number
+    denoise?: number
+    steps?: number
+    guidance?: number
+    seed?: number
+    batch?: number
+    width?: number
+    height?: number
+    blendWeight?: number
+    mode?: 'variation'|'blend'|'interpolation'
   }
-} as const;
-```
-
----
-
-# 6) UI Pages (minimal)
-
-## `/app/page.tsx` — Gallery
-
-* Read `manifest.json` (server component).
-* **PhotoSwipe gallery** with lightbox functionality:
-
-  * **Hero** cards: Click to open PhotoSwipe lightbox, "Generate" button → opens right drawer.
-  * **Variant** cards: Click to open PhotoSwipe lightbox, "Compare" link → `/image/[id]`.
-  * PhotoSwipe features: zoom, pan, keyboard navigation, touch gestures, fullscreen mode.
-* Right drawer (**Generate**):
-
-  * Textarea: prompt (prefilled from preset)
-  * Sliders:
-
-    * **Denoise** (0.35–0.70) → tooltip: "Higher = more different"
-    * **IP weight** (0.4–1.0) → "Higher = stronger style lock"
-    * **ControlNet weight** (0–1) + toggle
-    * **Speed** (Draft/Refine)
-  * Seed (Randomize/Lock), Batch size (1–8)
-  * Buttons: **Generate 4**, **Generate 8**
-
-## `/app/lab/page.tsx` — **Lab (parameter testbed)**
-
-* Left: upload/select a **hero** image.
-* Middle: live controls:
-
-  * prompt/negative
-  * denoise, ip_weight, use_controlnet, controlnet_weight
-  * steps (clamped by speed), guidance, seed, batch, width/height
-  * speed: draft/refine
-* Right: **Result grid** with:
-
-  * Per-tile: seed shown, “Refine this seed” button (reruns with refine steps)
-  * “Save as Preset” (captures current params to `presets.json` or in-memory)
-* Show **timings** (start→finish ms) and **Comfy payload** (collapsible) for debugging.
-
-## `/app/image/[id]/page.tsx` — Compare
-
-* Finds parent hero via `parentId`.
-* Split slider: hero vs selected variant.
-* Buttons: “Generate more like this” (reseed same params), “Tag”.
-
----
-
-# 7) Verification: does img2img behave (style-same / form-different)?
-
-## Quick acceptance tests (run in **Lab**)
-
-1. **Style lock check**
-
-   * Fix prompt to neutral (“alien creature”) and toggle **ip_weight**:
-
-     * 0.5 → outputs drift in palette/line style.
-     * 0.85+ → outputs keep your linework vibe/palette.
-   * **Pass** if increasing ip_weight raises cosine similarity of CLIP image embeddings to the hero **without** reusing the exact silhouette.
-
-2. **Form divergence check**
-
-   * Fix ip_weight=0.8. Sweep **denoise_strength**: 0.4, 0.55, 0.65.
-   * **Pass** if silhouette diverges more as denoise increases (horn length, limb count, posture), while strokes/palette remain “same world”.
-
-3. **Structure guide (optional)**
-
-   * With **use_controlnet=true**, set weight 0.6 and use **lineart** from hero.
-   * **Pass** if composition/pose are loosely similar but details/anatomy mutate.
-
-4. **Speed sanity**
-
-   * Draft: steps=4 with LCM/Lightning → under a few seconds per image on your GPU.
-   * Refine: steps=24 standard sampler → visibly higher detail/cleaner edges.
-
-> If any test fails, see **Troubleshooting** below.
-
----
-
-# 8) Troubleshooting & common fixes
-
-* **Looks like color shift only, not new forms**
-
-  * Raise `denoise_strength` toward 0.6–0.65.
-  * Lower `guidance_scale` (2.5–3.5 often works for abstract art).
-  * Add structural words to prompt: “asymmetrical silhouette, elongated limbs, fractured geometry.”
-  * If ControlNet is **on**, try turning it **off** (too-strong structure can freeze the shape).
-
-* **Copies the hero too closely**
-
-  * Reduce `ip_weight` to 0.7–0.8.
-  * Confirm you’re using **IP-Adapter Style**, not subject.
-
-* **Too chaotic / loses vibe**
-
-  * Lower denoise (0.45–0.55).
-  * Increase ip_weight (0.85–0.9).
-  * Add negative prompt: “text, watermark, signature, photo skin.”
-
-* **Slow**
-
-  * Use **Draft** (LCM/Lightning) and keep `width/height` at 1024.
-  * Reduce `batch_size` to 2–4; refine only favorites.
-
-* **Comfy errors**
-
-  * Validate image paths are absolute.
-  * Ensure all node names and input names match exactly.
-  * Check model file names/paths and SDXL base mismatch.
-
----
-
-# 9) Minimal code stubs (Cursor can fill in)
-
-### `/lib/store.ts` (sketch)
-
-```ts
-import fs from "fs/promises";
-type ImageRec = { id:string; type:"hero"|"variant"; parentId?:string; path:string; createdAt:number; params?:any; tags?:string[] };
-
-const MANIFEST = "manifest.json";
-export async function readManifest(){ try{ return JSON.parse(await fs.readFile(MANIFEST,"utf8")); } catch{ return { images:[] }; } }
-export async function appendImage(rec: ImageRec){ const m = await readManifest(); m.images.push(rec); await fs.writeFile(MANIFEST, JSON.stringify(m,null,2)); return rec; }
-export async function findImage(id:string){ const m = await readManifest(); return m.images.find((x:any)=>x.id===id); }
-```
-
-### `/lib/comfy.ts` (sketch)
-
-```ts
-const COMFY_URL = process.env.COMFY_URL!;
-export async function runComfy(args:any){
-  const graph = buildGraph(args); // create from your saved template, inject I/O
-  const p = await fetch(`${COMFY_URL}/prompt`, { method:"POST", body: JSON.stringify(graph) }).then(r=>r.json());
-  const id = p?.prompt_id;
-  for(;;){
-    const h = await fetch(`${COMFY_URL}/history/${id}`).then(r=>r.json());
-    if(h?.[id]?.status?.completed){ return extractImages(h[id]); }
-    await new Promise(r=>setTimeout(r, 500));
-  }
+  sha1?: string
+  phash?: string
 }
 ```
 
-### `/api/generate/route.ts` (sketch)
+Only **saved** images appear here. Temporary previews never touch the manifest.
 
-```ts
-import { NextResponse } from "next/server";
-import { findImage, appendImage } from "@/lib/store";
-import { runComfy } from "@/lib/comfy";
-import { writeFile } from "fs/promises";
-import { randomUUID } from "crypto";
-import path from "path";
+---
 
-export async function POST(req: Request){
-  const body = await req.json();
-  const src = await findImage(body.sourceId);
-  if(!src || src.type!=="hero") return NextResponse.json({error:"hero not found"}, {status:400});
-  const absPath = path.join(process.cwd(), "public", src.path);
-  const images = await runComfy({ ...body.params, source_image: absPath });
-  const saved:any[] = [];
-  for(const img of images){
-    const id = `var_${Date.now()}_${randomUUID().slice(0,6)}`;
-    const rel = `/uploads/${id}.png`;
-    await writeFile(path.join(process.cwd(),"public", rel), img.buffer); // or decoded base64
-    await appendImage({ id, type:"variant", parentId: src.id, path: rel, createdAt: Date.now(), params: body.params });
-    saved.push({ id, path: rel });
-  }
-  return NextResponse.json({ variants: saved });
-}
+## 5) Image Storage Lifecycle
+
+### Saved Assets
+
+| Type      | Path                   | Behavior                  |
+| --------- | ---------------------- | ------------------------- |
+| Source    | `/uploads/sources/`    | Uploaded drawings         |
+| Variation | `/uploads/variations/` | Generated from a source   |
+| Blend     | `/uploads/blends/`     | Generated from two images |
+| Thumbs    | `/thumbs/{sm,md}/`     | Cached JPEGs              |
+| Trash     | `/trash/`              | Soft deletes              |
+| Temp      | `/temp/jobs/<jobId>/`  | Previews not yet saved    |
+
+* Filenames: `${id}_${w}x${h}_s${seed}.png`
+* Thumbs via **Sharp** → 256 px / 512 px longest side.
+* Atomic writes to manifest (temp → uploads → commit).
+
+### Temp Jobs
+
+* `/api/generate-preview` → writes to `/temp/jobs/<jobId>/`
+* UI shows “Save Selected” / “Discard”.
+* `/api/commit` moves files to `/uploads/*` and appends manifest.
+* Auto-cleanup: temp jobs > 2 hours old deleted.
+
+### Delete / Restore
+
+* `/api/delete`: move file → `/trash/` + `archived:true`.
+* `/api/restore`: move back + clear flag.
+* Purge trash older than 30 days.
+
+---
+
+## 6) ComfyUI Graph (Single Reusable)
+
+**Inputs**
+
+```
+source_image_a        # always
+source_image_b        # optional (for blends/interpolations)
+prompt                # text prompt
+denoise_strength      # 0.35–0.70
+style_weight          # IP-Adapter weight 0.6–0.9
+guidance_scale        # 2.0–4.0
+steps                 # 4–12 (draft) or 16–28 (refine)
+seed
+batch_size
+width, height
+blend_weight          # optional
+mode: "variation"|"blend"|"interpolation"
 ```
 
----
+**Behavior**
 
-# 10) “Tell Cursor exactly what to do” (paste this as a single prompt)
-
-**Cursor Prompt**
-
-> Implement the MVP per this spec.
->
-> 1. Create the file structure exactly as listed.
-> 2. Add `/lib/store.ts`, `/lib/comfy.ts`, and `/lib/presets.ts` with the stubs above, completing any TODOs.
-> 3. Create `/api/upload-url`, `/api/upload-complete`, and `/api/generate` endpoints as described. Use local `_local-put` behavior for dev that writes to `/public/uploads`.
-> 4. Build `/app/page.tsx` (gallery) that reads `manifest.json` on the server and shows hero/variant grids, a right-side Generate drawer with the controls described, and a “Generate 4/8” button that calls `/api/generate`.
-> 5. Build `/app/lab/page.tsx` as the parameter tuning environment with live controls and result grid. Show timings and the exact payload sent to Comfy for debugging. Add “Refine this seed” actions.
-> 6. Build `/app/image/[id]/page.tsx` compare view with a split slider and quick actions.
-> 7. Confirm all I/O names in `runComfy` match the ComfyUI graph inputs. Add robust error messages if a graph input is missing.
-> 8. Add guards: limit image size to 8MB and max dim 2048; clamp parameters to safe ranges; batch ≤ 8.
-> 9. Add two presets from `presets.ts` and default the drawer to “villain-spiky”.
-> 10. Test acceptance: run the four tests in Section 7 and report results in the console. If any fail, log suggested parameter changes from the Troubleshooting section.
->     Output the changed files and how to run locally.
+* Always feed source A to IP-Adapter (style).
+* If blend: also feed source B with `blend_weight`.
+* LCM/Lightning LoRA only for `mode="draft"`.
 
 ---
 
-That’s the whole playbook. If you want, say the word and I’ll draft the **ComfyUI graph JSON** wired with those exact I/O names so you can import it and go.
+## 7) Core Features
+
+### 7.1 Gallery
+
+* Grid (react-photo-album) grouped by **Series**.
+* Section headers: `Series Name (N)` → collapsible.
+* Hover actions: **Generate / Blend / Tag / Series / Delete**.
+* Multi-select → sticky footer bar (Set Series, Tag, Delete, Generate).
+
+### 7.2 Series Management
+
+* Assign Series at upload or later.
+* Inline edit: small pill on card → popover with autocomplete.
+* Batch “Set Series” action.
+* Organized by Series by default.
+* “No Series” group last.
+
+### 7.3 Uploads
+
+* Drag-and-drop via react-dropzone.
+* Accept PNG/JPG, cap size & dims.
+* Optional `series` + `tags`.
+* Each file → `type:"source"` entry.
+
+### 7.4 Generate Variations
+
+* Drawer Controls:
+
+  * Prompt (text)
+  * **Style Lock** (0.6 – 0.9) → IP Adapter weight
+  * **Form Change** (denoise 0.45 – 0.65)
+  * Steps: Draft 6 / Refine 24
+  * Guidance 2.5–3.5
+  * Seed (random/lock)
+  * Batch (4 / 8)
+* “Generate 4 / 8” buttons.
+* Preview grid → Save Selected (via `/api/commit`).
+
+### 7.5 Blends
+
+* “Blend” → select 2nd image → Drawer:
+
+  * Blend Weight (0–1)
+  * Style Lock (from primary)
+  * Prompt (optional)
+  * Steps / Seed
+* Output shown as previews → Save Selected.
+
+### 7.6 Detail Page `/image/[id]`
+
+* Large image + metadata (params, series, tags, seed).
+* Compare slider:
+
+  * Source ↔ Variation
+  * Primary ↔ Blend
+* Actions: More like this, Refine, Blend with…, Tag/Series edit, Delete/Restore.
+
+---
+
+## 8) API Summary
+
+| Route                        | Action                      |
+| ---------------------------- | --------------------------- |
+| `POST /api/upload`           | Upload source               |
+| `POST /api/generate-preview` | Temp variation(s)           |
+| `POST /api/blend-preview`    | Temp blend                  |
+| `POST /api/commit`           | Save previews               |
+| `POST /api/generate`         | Direct save variation       |
+| `POST /api/blend`            | Direct save blend           |
+| `POST /api/series`           | Set/Clear series (batch)    |
+| `POST /api/tag`              | Add/Remove tags (batch)     |
+| `POST /api/delete`           | Soft delete                 |
+| `POST /api/restore`          | Restore                     |
+| `GET /api/manifest`          | Full manifest + seriesIndex |
+
+---
+
+## 9) Parameter Defaults (Abstract Art Baseline)
+
+| Parameter            | Default | Range       | Notes                     |
+| -------------------- | ------- | ----------- | ------------------------- |
+| styleLock            | 0.8     | 0.4 – 1.0   | higher = tighter style    |
+| denoise              | 0.55    | 0.35 – 0.70 | higher = more form change |
+| guidance             | 3.0     | 2 – 4       | lower = more creative     |
+| steps (draft/refine) | 6 / 24  | —           |                           |
+| batch                | 4       | 1 – 8       |                           |
+| width/height         | 1024    | ≤ 2048      |                           |
+
+---
+
+## 10) Acceptance Tests (MVP)
+
+1. Upload multiple sources → appear in gallery, grouped by Series.
+2. Generate 8 variations → all saved with correct params + thumbnails.
+3. Blend two sources @0.5 → fusion of style/color, not overlay.
+4. Change Series inline → moves images instantly between sections.
+5. Delete image → moves to trash and can be restored.
+6. Manifest entries match actual files (one source of truth).
+7. Regenerating same seed + params → identical PNG output.
+
+---
+
+## 11) Creativity Tasks (Phase 2 — After Core Stable)
+
+### 11.1 Latent Interpolation (Abstract Morphing)
+
+* Select 2–3 images → “Interpolate”.
+* Generate 3–10 intermediate frames sweeping latent weights.
+* Output grid with “Save as Sequence”.
+* Stored as `mode:"interpolation"` variations.
+* **Comfy inputs:** `source_image_a/b`, `interpolation_weight`, `prompt`, `steps`, `guidance`, `seed`.
+* **Acceptance:** smooth transition of form with consistent style.
+
+### 11.2 Embedding Visualization (“Style Map”)
+
+* Compute CLIP/OpenCLIP embeddings on save.
+* Store embedding vectors or cached files.
+* `/style-map` page:
+
+  * 2D projection (UMAP/t-SNE)
+  * Thumbnails as nodes, hover = preview, click = detail.
+  * Filter by series/tags/type.
+* Optional clustering (K-Means) and similarity search.
+
+### 11.3 Series Analytics (Style Evolution)
+
+* For each Series:
+
+  * Mean embedding (centroid)
+  * Diversity score (avg cosine dist)
+  * Timeline of style drift (color by date or denoise)
+* Export JSON report and render in UI.
+* Access via Series header menu → “Analyze Series”.
+
+### 11.4 Future Creative Ideas
+
+* Prompt Remix tool (recombine prompts within series)
+* Sequence Animator (looping GIF from interpolation)
+* Visual Similarity Search (top-K neighbors by embedding)
+
+**Dependencies:**
+
+* CLIP/OpenCLIP weights (local)
+* `umap-js`, `react-force-graph-2d`, or D3
+* Async worker to embed and store vectors (`/scripts/embed_all.ts`)
+
+---
+
+## 12) Engineering and Portfolio Extensions (optional for AI Engineer showcase)
+
+| Area            | Feature                             | Skill Signaled                 |
+| --------------- | ----------------------------------- | ------------------------------ |
+| ML Ops          | Job queue + metrics logging         | monitoring, structured logging |
+| Reproducibility | Model hash + version record         | model tracking                 |
+| Multi-modal AI  | CLIP auto-tagging                   | embedding engineering          |
+| Visualization   | Embedding map, interpolation        | latent understanding           |
+| Deployment      | Docker compose (Next + ComfyUI)     | containerization               |
+| Integration     | Optional LLM assistant for commands | tool orchestration             |
+
+---
+
+## 13) Milestones
+
+| Phase                | Focus                                      | Deliverables                                       |
+| -------------------- | ------------------------------------------ | -------------------------------------------------- |
+| **MVP**              | Core Gallery + Generate/Blend              | Upload, Series Mgmt, Manifest, ComfyUI integration |
+| **Stability**        | Temp jobs + atomic commit + thumbnails     | Robust saving and trash system                     |
+| **Creativity Phase** | Interpolation + Embeddings + Analytics     | `/interpolate`, `/style-map`, Series reports       |
+| **Showcase**         | Portfolio polish + Docker + README diagram | Video demo + GitHub release                        |
+
+---
+
+## 14) Quick Run Checklist
+
+```bash
+# 1. install
+pnpm i
+# 2. start ComfyUI separately
+# 3. dev
+pnpm dev
+# 4. open http://localhost:3000
+```
+
+✅ Upload abstract art
+✅ Generate and blend variations
+✅ Organize by series
+✅ Visualize style space once stable

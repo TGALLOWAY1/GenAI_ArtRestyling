@@ -1,8 +1,33 @@
 @import "tailwindcss";
 
+/* === CURSOR: SAFE EDIT ZONE — Design tokens ===
+   Change --fg-900 to adjust global text color.
+*/
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  
+  /* Theme variables for components */
+  --bg: #f8f9fa;
+  --bg-secondary: #ffffff;
+  --border: #e1e5e9;
+  --fg-900: #171717;
+  --fg-600: #6b7280;
+  --fg-400: #9ca3af;
+  --fg-300: #d1d5db;
+  --accent: #2563eb;
+  
+  /* Spacing */
+  --xs: 0.25rem;
+  --sm: 0.5rem;
+  --md: 1rem;
+  --lg: 1.5rem;
+  --xl: 2rem;
+  
+  /* Forms */
+  --btn-bg: #2563eb;
+  --btn-bg-hover: #1d4ed8;
+  --btn-text: #ffffff;
 }
 
 @theme inline {
@@ -16,6 +41,16 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    
+    /* Dark mode theme variables */
+    --bg: #1a1a1a;
+    --bg-secondary: #2a2a2a;
+    --border: #3a3a3a;
+    --fg-900: #ffffff;
+    --fg-600: #a0a0a0;
+    --fg-400: #6b6b6b;
+    --fg-300: #4a4a4a;
+    --accent: #3b82f6;
   }
 }
 
@@ -23,4 +58,63 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Form Components */
+.form-group {
+  margin-bottom: var(--lg);
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--fg-900);
+  margin-bottom: var(--sm);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: var(--sm);
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--bg-secondary);
+  color: var(--fg-900);
+  font-size: 0.875rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Buttons */
+.btn {
+  padding: var(--sm) var(--md);
+  border: none;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--btn-bg-hover);
+}
+
+.btn-primary:disabled {
+  background: var(--fg-300);
+  color: var(--fg-400);
+  cursor: not-allowed;
 }

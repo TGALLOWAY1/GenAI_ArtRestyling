@@ -12,3 +12,8 @@
 ## Validation
 - Before completing any task, verify that the implementation matches the project specification
 - Flag any potential deviations from the spec for review
+
+## Protected Directories
+- NEVER modify, move, or delete anything in `web-bundles/` directory
+- This contains critical AI agent configuration that must remain unchanged
+- web-bundles/ includes: agents/, expansion-packs/, teams/

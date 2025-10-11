@@ -43,3 +43,10 @@ public/uploads/*
 # Temporary files
 temp/
 tmp/
+
+# Development artifacts
+.dev/
+
+# Backup files (use git history instead)
+*.backup
+*.bak

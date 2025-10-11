@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import { appendImage } from "@/lib/store";
-import { randomUUID } from "crypto";
 
 export async function POST(req: NextRequest) {
   const { key, tags = [] } = await req.json();

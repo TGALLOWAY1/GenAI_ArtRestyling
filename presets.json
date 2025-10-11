@@ -1,0 +1,147 @@
+{
+  "__default__": "character-variation",
+  "villain-spiky": {
+    "name": "Villain Spiky",
+    "description": "Jagged carapace, asymmetrical horns, fractured silhouette",
+    "prompt": "villain creature, jagged carapace, asymmetrical horns, fractured silhouette, high-contrast inked shading",
+    "negative_prompt": "text, watermark, signature, photoreal, realistic skin, 3d render",
+    "denoise_strength": 0.65,
+    "guidance_scale": 2.5,
+    "stepsDraft": 4,
+    "stepsRefine": 24,
+    "ip_weight": 0.85,
+    "ip_adapter_style_weight": 0.85,
+    "ip_adapter_color_weight": 0.85,
+    "controlnet": {
+      "enabled": true,
+      "type": "lineart",
+      "weight": 0.4
+    }
+  },
+  "villain-shadow": {
+    "name": "Villain Shadow",
+    "description": "Shadow-twisted counterpart, elongated limbs, void gradients",
+    "prompt": "shadow-twisted counterpart, elongated limbs, void gradients, thorn motifs, strong negative space",
+    "negative_prompt": "photoreal skin, text, realistic, 3d render, smooth gradients",
+    "denoise_strength": 0.6,
+    "guidance_scale": 2.2,
+    "stepsDraft": 4,
+    "stepsRefine": 22,
+    "ip_weight": 0.9,
+    "ip_adapter_style_weight": 0.9,
+    "ip_adapter_color_weight": 0.9,
+    "controlnet": {
+      "enabled": false,
+      "type": "lineart",
+      "weight": 0
+    }
+  },
+  "style-preserve": {
+    "name": "Style Preserve",
+    "description": "Similar art style, same linework, consistent palette",
+    "prompt": "creature variant, similar art style, same linework, consistent palette",
+    "negative_prompt": "text, watermark, signature, photoreal, realistic, 3d render, different art style",
+    "denoise_strength": 0.45,
+    "guidance_scale": 2,
+    "stepsDraft": 4,
+    "stepsRefine": 20,
+    "ip_weight": 0.95,
+    "ip_adapter_style_weight": 0.95,
+    "ip_adapter_color_weight": 0.95,
+    "controlnet": {
+      "enabled": true,
+      "type": "lineart",
+      "weight": 0.3
+    }
+  },
+  "villain-style-locked": {
+    "name": "Style-Locked, New Silhouette",
+    "description": "Same palette/texture, different shapes",
+    "prompt": "cohesive color palette from the reference, fine-grain texture, unified lighting, dynamic diagonal composition, asymmetry, rule-of-thirds, visual rhythm, subtle motif echoes",
+    "negative_prompt": "identical pose, mirrored composition, same silhouette, tracing, copy, clone, duplicate outline, rigid symmetry, collage artifacts, text, watermark, signature",
+    "denoise_strength": 0.62,
+    "guidance_scale": 5,
+    "stepsDraft": 4,
+    "stepsRefine": 32,
+    "ip_weight": 0.7,
+    "ip_adapter_style_weight": 0.7,
+    "ip_adapter_color_weight": 0.8,
+    "controlnet": {
+      "enabled": false,
+      "type": "lineart",
+      "weight": 0
+    }
+  },
+  "villain-palette-locked": {
+    "name": "Palette-Locked, Fresh Layout",
+    "description": "Same colors, composition changes",
+    "prompt": "cohesive color palette from the reference, fine-grain texture, unified lighting, dynamic diagonal composition, asymmetry, rule-of-thirds, visual rhythm, subtle motif echoes",
+    "negative_prompt": "identical pose, mirrored composition, same silhouette, tracing, copy, clone, duplicate outline, rigid symmetry, collage artifacts, text, watermark, signature",
+    "denoise_strength": 0.55,
+    "guidance_scale": 6,
+    "stepsDraft": 4,
+    "stepsRefine": 36,
+    "ip_weight": 0.9,
+    "ip_adapter_style_weight": 0.55,
+    "ip_adapter_color_weight": 0.9,
+    "controlnet": {
+      "enabled": true,
+      "type": "reference",
+      "weight": 0.6
+    }
+  },
+  "villain-dynamic-recompose": {
+    "name": "Dynamic Re-Compose",
+    "description": "Rule-of-thirds/diagonals, bolder camera moves",
+    "prompt": "cohesive color palette from the reference, fine-grain texture, unified lighting, dynamic diagonal composition, asymmetry, rule-of-thirds, visual rhythm, subtle motif echoes",
+    "negative_prompt": "identical pose, mirrored composition, same silhouette, tracing, copy, clone, duplicate outline, rigid symmetry, collage artifacts, text, watermark, signature",
+    "denoise_strength": 0.69,
+    "guidance_scale": 4.5,
+    "stepsDraft": 4,
+    "stepsRefine": 28,
+    "ip_weight": 0.65,
+    "ip_adapter_style_weight": 0.65,
+    "ip_adapter_color_weight": 0.75,
+    "controlnet": {
+      "enabled": true,
+      "type": "lineart",
+      "weight": 0.15
+    }
+  },
+  "recommended-base": {
+    "name": "Recommended Base",
+    "description": "Base prompt scaffold for stylistic similarity",
+    "prompt": "highly detailed, clean linework, sharp silhouette, cohesive color palette, subtle rim light, studio lighting, stylized comic look, varnished finish",
+    "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+    "denoise_strength": 0.55,
+    "guidance_scale": 5.5,
+    "stepsDraft": 4,
+    "stepsRefine": 22,
+    "ip_weight": 0.6,
+    "ip_adapter_style_weight": 0.6,
+    "ip_adapter_color_weight": 0.6,
+    "controlnet": {
+      "enabled": true,
+      "type": "lineart",
+      "weight": 0.2
+    }
+  },
+  "character-variation": {
+    "name": "Character Variation",
+    "description": "New character concept with style continuity",
+    "prompt": "new character concept: [role/archetype], distinct silhouette, iconic accessories, pose [dynamic/neutral], expressive face, consistent brushwork, style continuity with original drawing, same material rendering",
+    "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+    "denoise_strength": 0.6,
+    "guidance_scale": 5.5,
+    "stepsDraft": 4,
+    "stepsRefine": 28,
+    "ip_weight": 0.7,
+    "ip_adapter_style_weight": 0.7,
+    "ip_adapter_color_weight": 0.7,
+    "controlnet": {
+      "enabled": true,
+      "type": "lineart",
+      "weight": 0.25
+    }
+  }
+}

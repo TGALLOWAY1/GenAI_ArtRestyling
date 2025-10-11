@@ -1,114 +1,1065 @@
 {
-  "images": [
+  "originals": [
     {
-      "id": "burnt 1",
-      "type": "hero",
-      "path": "/uploads/burnt 1.jpg",
-      "tags": [
-        "hero",
-        "default"
-      ],
-      "createdAt": 1759254959187
+      "id": "img_1759504157251_sj81ku",
+      "path": "/IMAGES/black and white.jpg",
+      "width": 512,
+      "height": 512,
+      "mime": "image/unknown",
+      "createdAt": 1759504157251
     },
     {
-      "id": "burnt 2",
-      "type": "hero",
-      "path": "/uploads/burnt 2.jpg",
-      "tags": [
-        "hero",
-        "default"
-      ],
-      "createdAt": 1759254959187
+      "id": "img_1759504157340_i9vc3h",
+      "path": "/IMAGES/burnt 1.jpg",
+      "width": 512,
+      "height": 512,
+      "mime": "image/unknown",
+      "createdAt": 1759504157340
     },
     {
-      "id": "burnt 3",
-      "type": "hero",
-      "path": "/uploads/burnt 3.jpg",
-      "tags": [
-        "hero",
-        "default"
-      ],
-      "createdAt": 1759254959187
+      "id": "img_1759504157419_9i34c8",
+      "path": "/IMAGES/burnt 2.jpg",
+      "width": 512,
+      "height": 512,
+      "mime": "image/unknown",
+      "createdAt": 1759504157419
     },
     {
-      "id": "fire 1",
-      "type": "hero",
-      "path": "/uploads/fire 1.jpg",
-      "tags": [
-        "hero",
-        "default"
-      ],
-      "createdAt": 1759254959187
+      "id": "img_1759504157498_59d8kl",
+      "path": "/IMAGES/burnt 3.jpg",
+      "width": 512,
+      "height": 512,
+      "mime": "image/unknown",
+      "createdAt": 1759504157498
     },
     {
-      "id": "fire 2",
-      "type": "hero",
-      "path": "/uploads/fire 2.jpg",
-      "tags": [
-        "hero",
-        "default"
-      ],
-      "createdAt": 1759254959187
+      "id": "img_1759504157576_rfydsz",
+      "path": "/IMAGES/fire 1.jpg",
+      "width": 512,
+      "height": 512,
+      "mime": "image/unknown",
+      "createdAt": 1759504157576
     },
     {
-      "id": "fire 3",
-      "type": "hero",
-      "path": "/uploads/fire 3.jpg",
-      "tags": [
-        "hero",
-        "default"
-      ],
-      "createdAt": 1759254959187
+      "id": "img_1759504157655_hmya0y",
+      "path": "/IMAGES/fire 2.jpg",
+      "width": 512,
+      "height": 512,
+      "mime": "image/unknown",
+      "createdAt": 1759504157655
     },
     {
-      "id": "d4826ffd-8a41-4258-b9f9-0089555e9d53",
-      "type": "hero",
-      "path": "/uploads/d4826ffd-8a41-4258-b9f9-0089555e9d53.jpg",
-      "tags": [
-        "hero"
-      ],
-      "createdAt": 1759258001841
+      "id": "img_1759504157733_hkdszs",
+      "path": "/IMAGES/fire 3.jpg",
+      "width": 512,
+      "height": 512,
+      "mime": "image/unknown",
+      "createdAt": 1759504157733
     },
     {
-      "id": "ef01e8db-5d4f-4d16-8755-f955a12d4409",
-      "type": "hero",
-      "path": "/uploads/ef01e8db-5d4f-4d16-8755-f955a12d4409.jpg",
-      "tags": [
-        "hero"
-      ],
-      "createdAt": 1759258351226
+      "id": "img_1759512691537_flvmd1",
+      "path": "/IMAGES/TEST_Pokemon.png",
+      "width": 512,
+      "height": 512,
+      "mime": "image/unknown",
+      "createdAt": 1759512691537
+    }
+  ],
+  "variations": [
+    {
+      "id": "var_1759528168497_0_bvkvdx",
+      "path": "/IMAGES/variations/img_1759504157340_i9vc3h/var_var_1759528168497_0_bvkvdx.png",
+      "width": 512,
+      "height": 512,
+      "mime": "image/png",
+      "createdAt": 1759528168497,
+      "type": "variation",
+      "parentId": "img_1759504157340_i9vc3h",
+      "saved": true,
+      "isTemporary": false,
+      "prompt": "villain creature, jagged carapace, asymmetrical horns, fractured silhouette, high-contrast inked shading",
+      "negative_prompt": "text, watermark, signature",
+      "params": {
+        "prompt": "villain creature, jagged carapace, asymmetrical horns, fractured silhouette, high-contrast inked shading",
+        "negative_prompt": "text, watermark, signature",
+        "steps": 4,
+        "guidance_scale": 3,
+        "denoise_strength": 0.56,
+        "seed": 887081,
+        "width": 1024,
+        "height": 1024,
+        "ip_adapter_weight": 0.8,
+        "controlnet": {
+          "type": "lineart",
+          "weight": 0.55
+        }
+      }
     },
     {
-      "id": "49fc32f3-f26d-4b49-ae98-384053df3008",
-      "type": "hero",
-      "path": "/uploads/49fc32f3-f26d-4b49-ae98-384053df3008.jpg",
-      "tags": [
-        "hero"
-      ],
-      "createdAt": 1759259065648
+      "id": "var_1759528168497_2_d2b781",
+      "path": "/IMAGES/variations/img_1759504157340_i9vc3h/var_var_1759528168497_2_d2b781.png",
+      "width": 512,
+      "height": 512,
+      "mime": "image/png",
+      "createdAt": 1759528168497,
+      "type": "variation",
+      "parentId": "img_1759504157340_i9vc3h",
+      "saved": true,
+      "isTemporary": false,
+      "prompt": "villain creature, jagged carapace, asymmetrical horns, fractured silhouette, high-contrast inked shading",
+      "negative_prompt": "text, watermark, signature",
+      "params": {
+        "prompt": "villain creature, jagged carapace, asymmetrical horns, fractured silhouette, high-contrast inked shading",
+        "negative_prompt": "text, watermark, signature",
+        "steps": 4,
+        "guidance_scale": 3,
+        "denoise_strength": 0.56,
+        "seed": 887081,
+        "width": 1024,
+        "height": 1024,
+        "ip_adapter_weight": 0.8,
+        "controlnet": {
+          "type": "lineart",
+          "weight": 0.55
+        }
+      }
     },
     {
-      "id": "b350fe1b-36e7-4a97-91ef-c438c0d2bf9d",
-      "type": "hero",
-      "path": "/uploads/b350fe1b-36e7-4a97-91ef-c438c0d2bf9d.jpg",
-      "tags": [
-        "hero"
-      ],
-      "createdAt": 1759259562326
+      "id": "var_1759528168497_3_79n9zr",
+      "path": "/IMAGES/variations/img_1759504157340_i9vc3h/var_var_1759528168497_3_79n9zr.png",
+      "width": 512,
+      "height": 512,
+      "mime": "image/png",
+      "createdAt": 1759528168497,
+      "type": "variation",
+      "parentId": "img_1759504157340_i9vc3h",
+      "saved": true,
+      "isTemporary": false,
+      "prompt": "villain creature, jagged carapace, asymmetrical horns, fractured silhouette, high-contrast inked shading",
+      "negative_prompt": "text, watermark, signature",
+      "params": {
+        "prompt": "villain creature, jagged carapace, asymmetrical horns, fractured silhouette, high-contrast inked shading",
+        "negative_prompt": "text, watermark, signature",
+        "steps": 4,
+        "guidance_scale": 3,
+        "denoise_strength": 0.56,
+        "seed": 887081,
+        "width": 1024,
+        "height": 1024,
+        "ip_adapter_weight": 0.8,
+        "controlnet": {
+          "type": "lineart",
+          "weight": 0.55
+        }
+      }
     },
     {
-      "id": "var_1759262929665_1c17c4",
-      "type": "variant",
-      "parentId": "burnt 1",
-      "path": "/uploads/var_1759262929665_1c17c4.png",
-      "createdAt": 1759263059439
+      "id": "var_1759528517662_0_noz3oy",
+      "path": "/IMAGES/variations/img_1759504157655_hmya0y/var_var_1759528517662_0_noz3oy.png",
+      "width": 512,
+      "height": 512,
+      "mime": "image/png",
+      "createdAt": 1759528517662,
+      "type": "variation",
+      "parentId": "img_1759504157655_hmya0y",
+      "saved": true,
+      "isTemporary": false,
+      "prompt": "villain creature, jagged carapace, asymmetrical horns, fractured silhouette, high-contrast inked shading",
+      "negative_prompt": "text, watermark, signature",
+      "params": {
+        "prompt": "villain creature, jagged carapace, asymmetrical horns, fractured silhouette, high-contrast inked shading",
+        "negative_prompt": "text, watermark, signature",
+        "steps": 4,
+        "guidance_scale": 3,
+        "denoise_strength": 0.7,
+        "seed": 258571,
+        "width": 1024,
+        "height": 1024,
+        "ip_adapter_weight": 0.95,
+        "controlnet": {
+          "type": "lineart",
+          "weight": 0.6
+        }
+      }
     },
     {
-      "id": "var_1759262929666_b6728f",
-      "type": "variant",
-      "parentId": "burnt 1",
-      "path": "/uploads/var_1759262929666_b6728f.png",
-      "createdAt": 1759263059441
+      "id": "var_1759528517662_1_q2tfwn",
+      "path": "/IMAGES/variations/img_1759504157655_hmya0y/var_var_1759528517662_1_q2tfwn.png",
+      "width": 512,
+      "height": 512,
+      "mime": "image/png",
+      "createdAt": 1759528517662,
+      "type": "variation",
+      "parentId": "img_1759504157655_hmya0y",
+      "saved": true,
+      "isTemporary": false,
+      "prompt": "villain creature, jagged carapace, asymmetrical horns, fractured silhouette, high-contrast inked shading",
+      "negative_prompt": "text, watermark, signature",
+      "params": {
+        "prompt": "villain creature, jagged carapace, asymmetrical horns, fractured silhouette, high-contrast inked shading",
+        "negative_prompt": "text, watermark, signature",
+        "steps": 4,
+        "guidance_scale": 3,
+        "denoise_strength": 0.7,
+        "seed": 258571,
+        "width": 1024,
+        "height": 1024,
+        "ip_adapter_weight": 0.95,
+        "controlnet": {
+          "type": "lineart",
+          "weight": 0.6
+        }
+      }
+    },
+    {
+      "id": "var_1759787654214_0_traf7e",
+      "path": "/IMAGES/variations/img_1759504157251_sj81ku/var_var_1759787654214_0_traf7e.png",
+      "width": 512,
+      "height": 512,
+      "mime": "image/png",
+      "createdAt": 1759787654214,
+      "type": "variation",
+      "parentId": "img_1759504157251_sj81ku",
+      "saved": true,
+      "isTemporary": false,
+      "prompt": "villain creature, jagged carapace, asymmetrical horns, fractured silhouette, high-contrast inked shading",
+      "negative_prompt": "text, watermark, signature",
+      "params": {
+        "prompt": "villain creature, jagged carapace, asymmetrical horns, fractured silhouette, high-contrast inked shading",
+        "negative_prompt": "text, watermark, signature",
+        "steps": 4,
+        "guidance_scale": 3,
+        "denoise_strength": 0.7,
+        "seed": 258725,
+        "width": 1024,
+        "height": 1024,
+        "ip_adapter_weight": 0.95,
+        "controlnet": {
+          "type": "lineart",
+          "weight": 0.55
+        }
+      }
+    },
+    {
+      "id": "var_1759866163393_1_fb40dr",
+      "path": "/IMAGES/variations/img_1759504157576_rfydsz/var_var_1759866163393_1_fb40dr.png",
+      "width": 512,
+      "height": 512,
+      "mime": "image/png",
+      "createdAt": 1759866163393,
+      "type": "variation",
+      "parentId": "img_1759504157576_rfydsz",
+      "saved": true,
+      "isTemporary": false,
+      "prompt": "villain creature, jagged carapace, asymmetrical horns, fractured silhouette, high-contrast inked shading",
+      "negative_prompt": "text, watermark, signature",
+      "params": {
+        "prompt": "villain creature, jagged carapace, asymmetrical horns, fractured silhouette, high-contrast inked shading",
+        "negative_prompt": "text, watermark, signature",
+        "steps": 20,
+        "guidance_scale": 3,
+        "denoise_strength": 0.56,
+        "seed": 505595,
+        "width": 1024,
+        "height": 1024,
+        "ip_weight": 0.8,
+        "controlnet": {
+          "type": "lineart",
+          "weight": 0.55
+        }
+      }
+    },
+    {
+      "id": "var_1759866282259_0_3mw7yr",
+      "path": "/IMAGES/variations/img_1759504157576_rfydsz/var_var_1759866282259_0_3mw7yr.png",
+      "width": 512,
+      "height": 512,
+      "mime": "image/png",
+      "createdAt": 1759866282259,
+      "type": "variation",
+      "parentId": "img_1759504157576_rfydsz",
+      "saved": true,
+      "isTemporary": false,
+      "prompt": "new character concept: [role/archetype], distinct silhouette, iconic accessories, pose [dynamic/neutral], expressive face, consistent brushwork, style continuity with original drawing, same material rendering",
+      "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+      "params": {
+        "prompt": "new character concept: [role/archetype], distinct silhouette, iconic accessories, pose [dynamic/neutral], expressive face, consistent brushwork, style continuity with original drawing, same material rendering",
+        "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+        "steps": 20,
+        "guidance_scale": 5.5,
+        "denoise_strength": 0.6,
+        "seed": 505595,
+        "width": 1024,
+        "height": 1024,
+        "ip_weight": 0.7,
+        "controlnet": {
+          "type": "lineart",
+          "weight": 0.25
+        }
+      }
+    },
+    {
+      "id": "var_1759866282259_1_mx7rm8",
+      "path": "/IMAGES/variations/img_1759504157576_rfydsz/var_var_1759866282259_1_mx7rm8.png",
+      "width": 512,
+      "height": 512,
+      "mime": "image/png",
+      "createdAt": 1759866282259,
+      "type": "variation",
+      "parentId": "img_1759504157576_rfydsz",
+      "saved": true,
+      "isTemporary": false,
+      "prompt": "new character concept: [role/archetype], distinct silhouette, iconic accessories, pose [dynamic/neutral], expressive face, consistent brushwork, style continuity with original drawing, same material rendering",
+      "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+      "params": {
+        "prompt": "new character concept: [role/archetype], distinct silhouette, iconic accessories, pose [dynamic/neutral], expressive face, consistent brushwork, style continuity with original drawing, same material rendering",
+        "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+        "steps": 20,
+        "guidance_scale": 5.5,
+        "denoise_strength": 0.6,
+        "seed": 505595,
+        "width": 1024,
+        "height": 1024,
+        "ip_weight": 0.7,
+        "controlnet": {
+          "type": "lineart",
+          "weight": 0.25
+        }
+      }
+    },
+    {
+      "id": "var_1759867434111_0_z992ct",
+      "path": "/IMAGES/variations/img_1759504157576_rfydsz/var_var_1759867434111_0_z992ct.png",
+      "width": 512,
+      "height": 512,
+      "mime": "image/png",
+      "createdAt": 1759867434111,
+      "type": "variation",
+      "parentId": "img_1759504157576_rfydsz",
+      "saved": true,
+      "isTemporary": false,
+      "prompt": "new character concept: [role/archetype], distinct silhouette, iconic accessories, pose [dynamic/neutral], expressive face, consistent brushwork, style continuity with original drawing, same material rendering",
+      "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+      "params": {
+        "prompt": "new character concept: [role/archetype], distinct silhouette, iconic accessories, pose [dynamic/neutral], expressive face, consistent brushwork, style continuity with original drawing, same material rendering",
+        "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+        "steps": 20,
+        "guidance_scale": 5.5,
+        "denoise_strength": 0.6,
+        "seed": 772939,
+        "width": 1024,
+        "height": 1024,
+        "ip_weight": 0.7,
+        "controlnet": {
+          "type": "lineart",
+          "weight": 0.25
+        }
+      }
+    },
+    {
+      "id": "var_1759867434111_1_3qq5ib",
+      "path": "/IMAGES/variations/img_1759504157576_rfydsz/var_var_1759867434111_1_3qq5ib.png",
+      "width": 512,
+      "height": 512,
+      "mime": "image/png",
+      "createdAt": 1759867434111,
+      "type": "variation",
+      "parentId": "img_1759504157576_rfydsz",
+      "saved": true,
+      "isTemporary": false,
+      "prompt": "new character concept: [role/archetype], distinct silhouette, iconic accessories, pose [dynamic/neutral], expressive face, consistent brushwork, style continuity with original drawing, same material rendering",
+      "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+      "params": {
+        "prompt": "new character concept: [role/archetype], distinct silhouette, iconic accessories, pose [dynamic/neutral], expressive face, consistent brushwork, style continuity with original drawing, same material rendering",
+        "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+        "steps": 20,
+        "guidance_scale": 5.5,
+        "denoise_strength": 0.6,
+        "seed": 772939,
+        "width": 1024,
+        "height": 1024,
+        "ip_weight": 0.7,
+        "controlnet": {
+          "type": "lineart",
+          "weight": 0.25
+        }
+      }
+    },
+    {
+      "id": "var_1759871728791_0_1h75uo",
+      "path": "/api/temp-file?path=IMAGES%2F.temp%2Ftemp_1759871728791_68856_38ec4d.png",
+      "tempPath": "IMAGES/.temp/temp_1759871728791_68856_38ec4d.png",
+      "width": 512,
+      "height": 512,
+      "mime": "image/png",
+      "createdAt": 1759871728791,
+      "type": "variation",
+      "parentId": "img_1759504157340_i9vc3h",
+      "saved": false,
+      "isTemporary": true,
+      "prompt": "new character concept: [role/archetype], distinct silhouette, iconic accessories, pose [dynamic/neutral], expressive face, consistent brushwork, style continuity with original drawing, same material rendering",
+      "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+      "params": {
+        "prompt": "new character concept: [role/archetype], distinct silhouette, iconic accessories, pose [dynamic/neutral], expressive face, consistent brushwork, style continuity with original drawing, same material rendering",
+        "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+        "steps": 20,
+        "guidance_scale": 5.5,
+        "denoise_strength": 0.6,
+        "seed": 68856,
+        "width": 1024,
+        "height": 1024,
+        "ip_weight": 0.7,
+        "controlnet": {
+          "type": "lineart",
+          "weight": 0.25
+        }
+      }
+    },
+    {
+      "id": "var_1759951133613_0_fbalw8",
+      "path": "/api/temp-file?path=IMAGES%2F.temp%2Ftemp_1759951133613_389609_95265c.png",
+      "tempPath": "IMAGES/.temp/temp_1759951133613_389609_95265c.png",
+      "width": 512,
+      "height": 512,
+      "mime": "image/png",
+      "createdAt": 1759951133613,
+      "type": "variation",
+      "parentId": "img_1759504157733_hkdszs",
+      "saved": false,
+      "isTemporary": true,
+      "prompt": "new character concept: [role/archetype], distinct silhouette, iconic accessories, pose [dynamic/neutral], expressive face, consistent brushwork, style continuity with original drawing, same material rendering",
+      "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+      "params": {
+        "prompt": "new character concept: [role/archetype], distinct silhouette, iconic accessories, pose [dynamic/neutral], expressive face, consistent brushwork, style continuity with original drawing, same material rendering",
+        "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+        "steps": 20,
+        "guidance_scale": 5.5,
+        "denoise_strength": 0.6,
+        "seed": 389609,
+        "width": 1024,
+        "height": 1024,
+        "ip_weight": 0.7,
+        "controlnet": {
+          "type": "lineart",
+          "weight": 0.25
+        }
+      }
+    },
+    {
+      "id": "var_1759951133613_1_vp5dig",
+      "path": "/api/temp-file?path=IMAGES%2F.temp%2Ftemp_1759951133710_389609_d62105.png",
+      "tempPath": "IMAGES/.temp/temp_1759951133710_389609_d62105.png",
+      "width": 512,
+      "height": 512,
+      "mime": "image/png",
+      "createdAt": 1759951133613,
+      "type": "variation",
+      "parentId": "img_1759504157733_hkdszs",
+      "saved": false,
+      "isTemporary": true,
+      "prompt": "new character concept: [role/archetype], distinct silhouette, iconic accessories, pose [dynamic/neutral], expressive face, consistent brushwork, style continuity with original drawing, same material rendering",
+      "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+      "params": {
+        "prompt": "new character concept: [role/archetype], distinct silhouette, iconic accessories, pose [dynamic/neutral], expressive face, consistent brushwork, style continuity with original drawing, same material rendering",
+        "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+        "steps": 20,
+        "guidance_scale": 5.5,
+        "denoise_strength": 0.6,
+        "seed": 389609,
+        "width": 1024,
+        "height": 1024,
+        "ip_weight": 0.7,
+        "controlnet": {
+          "type": "lineart",
+          "weight": 0.25
+        }
+      }
+    },
+    {
+      "id": "var_1759951242447_0_rgwbm0",
+      "path": "/api/temp-file?path=IMAGES%2F.temp%2Ftemp_1759951242448_389609_9943e3.png",
+      "tempPath": "IMAGES/.temp/temp_1759951242448_389609_9943e3.png",
+      "width": 512,
+      "height": 512,
+      "mime": "image/png",
+      "createdAt": 1759951242447,
+      "type": "variation",
+      "parentId": "img_1759504157576_rfydsz",
+      "saved": false,
+      "isTemporary": true,
+      "prompt": "highly detailed, clean linework, sharp silhouette, cohesive color palette, subtle rim light, studio lighting, stylized comic look, varnished finish",
+      "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+      "params": {
+        "prompt": "highly detailed, clean linework, sharp silhouette, cohesive color palette, subtle rim light, studio lighting, stylized comic look, varnished finish",
+        "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+        "steps": 20,
+        "guidance_scale": 5.5,
+        "denoise_strength": 0.55,
+        "seed": 389609,
+        "width": 1024,
+        "height": 1024,
+        "ip_weight": 0.6,
+        "controlnet": {
+          "type": "lineart",
+          "weight": 0.2
+        }
+      }
+    },
+    {
+      "id": "var_1759951242447_1_lpb3o6",
+      "path": "/api/temp-file?path=IMAGES%2F.temp%2Ftemp_1759951242558_389609_f0b217.png",
+      "tempPath": "IMAGES/.temp/temp_1759951242558_389609_f0b217.png",
+      "width": 512,
+      "height": 512,
+      "mime": "image/png",
+      "createdAt": 1759951242447,
+      "type": "variation",
+      "parentId": "img_1759504157576_rfydsz",
+      "saved": false,
+      "isTemporary": true,
+      "prompt": "highly detailed, clean linework, sharp silhouette, cohesive color palette, subtle rim light, studio lighting, stylized comic look, varnished finish",
+      "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+      "params": {
+        "prompt": "highly detailed, clean linework, sharp silhouette, cohesive color palette, subtle rim light, studio lighting, stylized comic look, varnished finish",
+        "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+        "steps": 20,
+        "guidance_scale": 5.5,
+        "denoise_strength": 0.55,
+        "seed": 389609,
+        "width": 1024,
+        "height": 1024,
+        "ip_weight": 0.6,
+        "controlnet": {
+          "type": "lineart",
+          "weight": 0.2
+        }
+      }
+    },
+    {
+      "id": "var_1760028683066_0_d6gbd9",
+      "path": "/api/temp-file?path=IMAGES%2F.temp%2Ftemp_1760028683067_788059_c9c87d.png",
+      "tempPath": "IMAGES/.temp/temp_1760028683067_788059_c9c87d.png",
+      "width": 512,
+      "height": 512,
+      "mime": "image/png",
+      "createdAt": 1760028683066,
+      "type": "variation",
+      "parentId": "img_1759504157576_rfydsz",
+      "saved": false,
+      "isTemporary": true,
+      "prompt": "new character concept: [role/archetype], distinct silhouette, iconic accessories, pose [dynamic/neutral], expressive face, consistent brushwork, style continuity with original drawing, same material rendering",
+      "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+      "params": {
+        "prompt": "new character concept: [role/archetype], distinct silhouette, iconic accessories, pose [dynamic/neutral], expressive face, consistent brushwork, style continuity with original drawing, same material rendering",
+        "negative_prompt": "text, watermark, signature, logo, frame, border, extra fingers, extra limbs, deformed hands, lowres, blurry, grainy, jpeg artifacts, mutilated, disfigured, nsfw",
+        "steps": 50,
+        "guidance_scale": 5.5,
+        "denoise_strength": 0.6,
+        "seed": 788059,
+        "width": 1024,
+        "height": 1024,
+        "ip_weight": 0.7,
+        "controlnet": {
+          "type": "lineart",
+          "weight": 0.25
+        }
+      }
+    }
+  ],
+  "blends": [
+    {
+      "id": "blend_1759869326279_0",
+      "type": "blend",
+      "saved": false,
+      "isTemporary": true,
+      "refs": {
+        "a": "var_1759866282259_0_3mw7yr",
+        "b": "img_1759504157251_sj81ku"
+      },
+      "t": 0,
+      "batch": {
+        "count": 5,
+        "spacing": "linear",
+        "values": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ]
+      },
+      "path": "/IMAGES/.temp/blend_1759869326279_0_t0.00.png",
+      "thumbPath": "/IMAGES/.thumbs/.temp/blend_1759869326279_0_t0.00@512.webp",
+      "params": {
+        "size": {
+          "w": 3024,
+          "h": 4032,
+          "fit": "contain"
+        }
+      },
+      "createdAt": "2025-10-07T20:35:27.214Z"
+    },
+    {
+      "id": "blend_1759869326279_1",
+      "type": "blend",
+      "saved": false,
+      "isTemporary": true,
+      "refs": {
+        "a": "var_1759866282259_0_3mw7yr",
+        "b": "img_1759504157251_sj81ku"
+      },
+      "t": 0.25,
+      "batch": {
+        "count": 5,
+        "spacing": "linear",
+        "values": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ]
+      },
+      "path": "/IMAGES/.temp/blend_1759869326279_1_t0.25.png",
+      "thumbPath": "/IMAGES/.thumbs/.temp/blend_1759869326279_1_t0.25@512.webp",
+      "params": {
+        "size": {
+          "w": 3024,
+          "h": 4032,
+          "fit": "contain"
+        }
+      },
+      "createdAt": "2025-10-07T20:35:28.174Z"
+    },
+    {
+      "id": "blend_1759869326279_2",
+      "type": "blend",
+      "saved": false,
+      "isTemporary": true,
+      "refs": {
+        "a": "var_1759866282259_0_3mw7yr",
+        "b": "img_1759504157251_sj81ku"
+      },
+      "t": 0.5,
+      "batch": {
+        "count": 5,
+        "spacing": "linear",
+        "values": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ]
+      },
+      "path": "/IMAGES/.temp/blend_1759869326279_2_t0.50.png",
+      "thumbPath": "/IMAGES/.thumbs/.temp/blend_1759869326279_2_t0.50@512.webp",
+      "params": {
+        "size": {
+          "w": 3024,
+          "h": 4032,
+          "fit": "contain"
+        }
+      },
+      "createdAt": "2025-10-07T20:35:29.141Z"
+    },
+    {
+      "id": "blend_1759869326279_3",
+      "type": "blend",
+      "saved": false,
+      "isTemporary": true,
+      "refs": {
+        "a": "var_1759866282259_0_3mw7yr",
+        "b": "img_1759504157251_sj81ku"
+      },
+      "t": 0.75,
+      "batch": {
+        "count": 5,
+        "spacing": "linear",
+        "values": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ]
+      },
+      "path": "/IMAGES/.temp/blend_1759869326279_3_t0.75.png",
+      "thumbPath": "/IMAGES/.thumbs/.temp/blend_1759869326279_3_t0.75@512.webp",
+      "params": {
+        "size": {
+          "w": 3024,
+          "h": 4032,
+          "fit": "contain"
+        }
+      },
+      "createdAt": "2025-10-07T20:35:30.088Z"
+    },
+    {
+      "id": "blend_1759869326279_4",
+      "type": "blend",
+      "saved": false,
+      "isTemporary": true,
+      "refs": {
+        "a": "var_1759866282259_0_3mw7yr",
+        "b": "img_1759504157251_sj81ku"
+      },
+      "t": 1,
+      "batch": {
+        "count": 5,
+        "spacing": "linear",
+        "values": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ]
+      },
+      "path": "/IMAGES/.temp/blend_1759869326279_4_t1.00.png",
+      "thumbPath": "/IMAGES/.thumbs/.temp/blend_1759869326279_4_t1.00@512.webp",
+      "params": {
+        "size": {
+          "w": 3024,
+          "h": 4032,
+          "fit": "contain"
+        }
+      },
+      "createdAt": "2025-10-07T20:35:31.042Z"
+    },
+    {
+      "id": "blend_1759869535133_0",
+      "type": "blend",
+      "saved": false,
+      "isTemporary": true,
+      "refs": {
+        "a": "var_1759866282259_0_3mw7yr",
+        "b": "img_1759504157251_sj81ku"
+      },
+      "t": 0.5,
+      "path": "/IMAGES/.temp/blend_1759869535133_0_t0.50.png",
+      "thumbPath": "/IMAGES/.thumbs/.temp/blend_1759869535133_0_t0.50@512.webp",
+      "params": {
+        "size": {
+          "w": 3024,
+          "h": 4032,
+          "fit": "contain"
+        }
+      },
+      "createdAt": "2025-10-07T20:38:56.064Z"
+    },
+    {
+      "id": "blend_1759869591714_0",
+      "type": "blend",
+      "saved": false,
+      "isTemporary": true,
+      "refs": {
+        "a": "var_1759866282259_0_3mw7yr",
+        "b": "img_1759504157251_sj81ku"
+      },
+      "t": 0,
+      "batch": {
+        "count": 5,
+        "spacing": "linear",
+        "values": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ]
+      },
+      "path": "/IMAGES/.temp/blend_1759869591714_0_t0.00.png",
+      "thumbPath": "/IMAGES/.thumbs/.temp/blend_1759869591714_0_t0.00@512.webp",
+      "params": {
+        "size": {
+          "w": 3024,
+          "h": 4032,
+          "fit": "contain"
+        }
+      },
+      "createdAt": "2025-10-07T20:39:52.646Z"
+    },
+    {
+      "id": "blend_1759869591714_1",
+      "type": "blend",
+      "saved": false,
+      "isTemporary": true,
+      "refs": {
+        "a": "var_1759866282259_0_3mw7yr",
+        "b": "img_1759504157251_sj81ku"
+      },
+      "t": 0.25,
+      "batch": {
+        "count": 5,
+        "spacing": "linear",
+        "values": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ]
+      },
+      "path": "/IMAGES/.temp/blend_1759869591714_1_t0.25.png",
+      "thumbPath": "/IMAGES/.thumbs/.temp/blend_1759869591714_1_t0.25@512.webp",
+      "params": {
+        "size": {
+          "w": 3024,
+          "h": 4032,
+          "fit": "contain"
+        }
+      },
+      "createdAt": "2025-10-07T20:39:53.578Z"
+    },
+    {
+      "id": "blend_1759869591714_2",
+      "type": "blend",
+      "saved": false,
+      "isTemporary": true,
+      "refs": {
+        "a": "var_1759866282259_0_3mw7yr",
+        "b": "img_1759504157251_sj81ku"
+      },
+      "t": 0.5,
+      "batch": {
+        "count": 5,
+        "spacing": "linear",
+        "values": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ]
+      },
+      "path": "/IMAGES/.temp/blend_1759869591714_2_t0.50.png",
+      "thumbPath": "/IMAGES/.thumbs/.temp/blend_1759869591714_2_t0.50@512.webp",
+      "params": {
+        "size": {
+          "w": 3024,
+          "h": 4032,
+          "fit": "contain"
+        }
+      },
+      "createdAt": "2025-10-07T20:39:54.509Z"
+    },
+    {
+      "id": "blend_1759869591714_3",
+      "type": "blend",
+      "saved": false,
+      "isTemporary": true,
+      "refs": {
+        "a": "var_1759866282259_0_3mw7yr",
+        "b": "img_1759504157251_sj81ku"
+      },
+      "t": 0.75,
+      "batch": {
+        "count": 5,
+        "spacing": "linear",
+        "values": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ]
+      },
+      "path": "/IMAGES/.temp/blend_1759869591714_3_t0.75.png",
+      "thumbPath": "/IMAGES/.thumbs/.temp/blend_1759869591714_3_t0.75@512.webp",
+      "params": {
+        "size": {
+          "w": 3024,
+          "h": 4032,
+          "fit": "contain"
+        }
+      },
+      "createdAt": "2025-10-07T20:39:55.445Z"
+    },
+    {
+      "id": "blend_1759869591714_4",
+      "type": "blend",
+      "saved": false,
+      "isTemporary": true,
+      "refs": {
+        "a": "var_1759866282259_0_3mw7yr",
+        "b": "img_1759504157251_sj81ku"
+      },
+      "t": 1,
+      "batch": {
+        "count": 5,
+        "spacing": "linear",
+        "values": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ]
+      },
+      "path": "/IMAGES/.temp/blend_1759869591714_4_t1.00.png",
+      "thumbPath": "/IMAGES/.thumbs/.temp/blend_1759869591714_4_t1.00@512.webp",
+      "params": {
+        "size": {
+          "w": 3024,
+          "h": 4032,
+          "fit": "contain"
+        }
+      },
+      "createdAt": "2025-10-07T20:39:56.377Z"
+    },
+    {
+      "id": "blend_1759869749601_0",
+      "type": "blend",
+      "saved": false,
+      "isTemporary": true,
+      "refs": {
+        "a": "var_1759866282259_0_3mw7yr",
+        "b": "img_1759504157251_sj81ku"
+      },
+      "t": 0.5,
+      "path": "/IMAGES/.temp/blend_1759869749601_0_t0.50.png",
+      "thumbPath": "/IMAGES/.thumbs/.temp/blend_1759869749601_0_t0.50@512.webp",
+      "params": {
+        "size": {
+          "w": 3024,
+          "h": 4032,
+          "fit": "contain"
+        }
+      },
+      "createdAt": "2025-10-07T20:42:30.538Z"
+    },
+    {
+      "id": "blend_1759869773808_0",
+      "type": "blend",
+      "saved": false,
+      "isTemporary": true,
+      "refs": {
+        "a": "var_1759866282259_0_3mw7yr",
+        "b": "img_1759504157251_sj81ku"
+      },
+      "t": 0,
+      "batch": {
+        "count": 3,
+        "spacing": "linear",
+        "values": [
+          0,
+          0.5,
+          1
+        ]
+      },
+      "path": "/IMAGES/.temp/blend_1759869773808_0_t0.00.png",
+      "thumbPath": "/IMAGES/.thumbs/.temp/blend_1759869773808_0_t0.00@512.webp",
+      "params": {
+        "size": {
+          "w": 3024,
+          "h": 4032,
+          "fit": "contain"
+        }
+      },
+      "createdAt": "2025-10-07T20:42:53.971Z"
+    },
+    {
+      "id": "blend_1759869773808_1",
+      "type": "blend",
+      "saved": false,
+      "isTemporary": true,
+      "refs": {
+        "a": "var_1759866282259_0_3mw7yr",
+        "b": "img_1759504157251_sj81ku"
+      },
+      "t": 0.5,
+      "batch": {
+        "count": 3,
+        "spacing": "linear",
+        "values": [
+          0,
+          0.5,
+          1
+        ]
+      },
+      "path": "/IMAGES/.temp/blend_1759869773808_1_t0.50.png",
+      "thumbPath": "/IMAGES/.thumbs/.temp/blend_1759869773808_1_t0.50@512.webp",
+      "params": {
+        "size": {
+          "w": 3024,
+          "h": 4032,
+          "fit": "contain"
+        }
+      },
+      "createdAt": "2025-10-07T20:42:55.552Z"
+    },
+    {
+      "id": "blend_1759869773808_2",
+      "type": "blend",
+      "saved": false,
+      "isTemporary": true,
+      "refs": {
+        "a": "var_1759866282259_0_3mw7yr",
+        "b": "img_1759504157251_sj81ku"
+      },
+      "t": 1,
+      "batch": {
+        "count": 3,
+        "spacing": "linear",
+        "values": [
+          0,
+          0.5,
+          1
+        ]
+      },
+      "path": "/IMAGES/.temp/blend_1759869773808_2_t1.00.png",
+      "thumbPath": "/IMAGES/.thumbs/.temp/blend_1759869773808_2_t1.00@512.webp",
+      "params": {
+        "size": {
+          "w": 3024,
+          "h": 4032,
+          "fit": "contain"
+        }
+      },
+      "createdAt": "2025-10-07T20:42:55.732Z"
+    },
+    {
+      "id": "blend_1759869998547_0",
+      "type": "blend",
+      "saved": false,
+      "isTemporary": true,
+      "refs": {
+        "a": "img_1759504157251_sj81ku",
+        "b": "img_1759504157576_rfydsz"
+      },
+      "t": 0.5,
+      "path": "/IMAGES/.temp/blend_1759869998547_0_t0.50.png",
+      "thumbPath": "/IMAGES/.thumbs/.temp/blend_1759869998547_0_t0.50@512.webp",
+      "params": {
+        "size": {
+          "w": 3024,
+          "h": 4032,
+          "fit": "contain"
+        }
+      },
+      "createdAt": "2025-10-07T20:46:39.563Z"
+    },
+    {
+      "id": "blend_1759870003858_0",
+      "type": "blend",
+      "saved": false,
+      "isTemporary": true,
+      "refs": {
+        "a": "var_1759866282259_0_3mw7yr",
+        "b": "img_1759504157251_sj81ku"
+      },
+      "t": 0.5,
+      "path": "/IMAGES/.temp/blend_1759870003858_0_t0.50.png",
+      "thumbPath": "/IMAGES/.thumbs/.temp/blend_1759870003858_0_t0.50@512.webp",
+      "params": {
+        "size": {
+          "w": 3024,
+          "h": 4032,
+          "fit": "contain"
+        }
+      },
+      "createdAt": "2025-10-07T20:46:44.785Z"
     }
   ]
 }

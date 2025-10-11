@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { readManifest, writeManifest } from '@/lib/store';
+import { readManifest, writeManifest } from '@/lib/manifest';
 import fs from 'fs';
 import path from 'path';
 
