@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manage Art Series</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1919e6",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111121",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 md:px-10 lg:px-20 xl:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-7xl flex-1">
+<div class="flex flex-wrap justify-between gap-3 p-4">
+<div class="flex min-w-72 flex-col gap-3">
+<p class="text-4xl font-bold leading-tight tracking-[-0.033em]">My Art Series</p>
+<p class="text-gray-500 dark:text-gray-400 text-base font-normal leading-normal">Organize your artwork into series to showcase your creative journey.</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined mr-2">add</span>
+<span class="truncate">Create New Series</span>
+</button>
+</div>
+<div class="px-4 py-3">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-white dark:bg-background-dark border border-gray-300 dark:border-gray-700">
+<div class="text-gray-400 flex items-center justify-center pl-4">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-gray-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-transparent h-full placeholder:text-gray-400 dark:placeholder-gray-500 px-4 pl-2 text-base font-normal leading-normal" placeholder="Search for a series by name" value=""/>
+</div>
+</label>
+</div>
+<div class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 p-4">
+<div class="flex flex-col gap-3 pb-3 border border-gray-200 dark:border-gray-800 rounded-xl p-4 transition-all hover:shadow-lg hover:border-primary/50 dark:hover:border-primary/50">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg" data-alt="A tranquil landscape with rolling hills and a gentle stream." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDiLhvwtRfVz-1mw_USt9UXcX9pNpsAjw3NPf7MEPcPYz8_TnlRTKDpeSL0iw7n624ITtqTuTkriy461ISKyDAsN98KB4tQ2dswLtyQjAhOfMdP8kC1RiVUavridYBI5UHGAWPfhyF9EsKwV8EWs2JMyqgNV2_SCoIy3DnatMyqAFn0EZ_W3_vUAXUI7RX3bFfc6jeaHkp5xdhYXFisdMB5laMcxqQUa-AYkRQ7K2tlLxMXVMPCV4-jMtwu0JGrq1lzT1ZRCCCWoaI");'></div>
+<div>
+<p class="text-lg font-medium leading-normal">Sketches from Paris</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">12 pieces</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3 border border-gray-200 dark:border-gray-800 rounded-xl p-4 transition-all hover:shadow-lg hover:border-primary/50 dark:hover:border-primary/50">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg" data-alt="Vibrant abstract shapes and colors blending together." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBdSwjB9Zvd0UGz57MLHv5kHbqsktdRjpYrBkafrByUTb4fvoBEBcJOVUcUt_pLfzdNz5TZ1lzZn9TWRt3_Wsmdc1j5LEcTfzprPcpl9s70Yrgc7pYQC1IgbC_0KZOMkC4973tVg889DsxSdHj65LfM5XlJ94piIHWkWVLN_oLy0K6YByG-bGcoucxVNdFjRWpWrb4Je1cSQpbEVlugIIbkAkzBD72F5WBXR3IqHRsJHEjCJ5d6os3af_1GzwuKNShJ-u7lSX_h7lM");'></div>
+<div>
+<p class="text-lg font-medium leading-normal">Abstract Explorations</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">8 pieces</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3 border border-gray-200 dark:border-gray-800 rounded-xl p-4 transition-all hover:shadow-lg hover:border-primary/50 dark:hover:border-primary/50">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg" data-alt="A modern cityscape at twilight with illuminated buildings." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCZf2Dfo3F44iTS0IHpupBhi0YWWucBfxnvNCc6qJtMu_seqEkXSD-pUpPi1IQ6X9KPfDYSWpIXpmC5GiAydCNe4eZKhiCNmHY5nncv0g1tBAdwAmqEyqj5PPLT_1xpZCmBBzvZsCgnJGpZTNbsJuk664yF8-5ktEQqyRnWPdJPBLwrTVeQlubLD0C6mFG_WxVhIhc3Hp4FuF5Ac9JXTXT-C8fs0o_SPIu5aKg2x6VEJCDV-O22lYZdvUBKDmfZyYXs3rwRvBUqTBs");'></div>
+<div>
+<p class="text-lg font-medium leading-normal">Cityscapes</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">15 pieces</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3 border border-gray-200 dark:border-gray-800 rounded-xl p-4 transition-all hover:shadow-lg hover:border-primary/50 dark:hover:border-primary/50">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg" data-alt="A detailed charcoal portrait with strong contrasts." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBtE6KTFuwcrWYS0pOl-KkqWXGZP9ufwqYRbdkbV0eEHas2X_RZeEhKBmIbs54AGH-dfo2HMy9Ud6kvy8fuqF2JUdMAZ0DYJK9DY92ebPwHQIbiDyeUSQonEZGCiiX6viSqsCuYG54ioT3KK74i5HJiBjs20Z1Hu57gtYxkYblHwo7tlZWG8LgcgGjqFBiDvw7R4RwDOewnH1RleFVEC18zqc5DJ-BiCbi9VQxijPME6YAVySvnX7ntrK5ZjKj9Xbji6jJpCWrKW0w");'></div>
+<div>
+<p class="text-lg font-medium leading-normal">Portraits in Charcoal</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">5 pieces</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3 border border-gray-200 dark:border-gray-800 rounded-xl p-4 transition-all hover:shadow-lg hover:border-primary/50 dark:hover:border-primary/50">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg" data-alt="A close-up of a flower with rich and varied colors." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAuDWh59zY_pzxjqL23cdzBbtNkEwb5K3CmxHObou12mddFB6ktpmTMZzbUTSfk1OidGEpU9a5j3RYOhl9NTDlNhzMmirsnM12pYZ3HAK-YhuhVYlLCBuWyZQeyl9VGLZRhmBU8HCLRPmJ4RWdh1l6mp15yodVX2IR1B6wVnTvaAj3zs0L9SWFIkDBfAN8t8pEStc438PgI1YYeIT03sxSfVciA8KYoPNND1bvyMZo0lED6JhdPIDQh4fXryMUmkW_bPgIlVidg1nI");'></div>
+<div>
+<p class="text-lg font-medium leading-normal">Nature's Palette</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">22 pieces</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3 border border-gray-200 dark:border-gray-800 rounded-xl p-4 transition-all hover:shadow-lg hover:border-primary/50 dark:hover:border-primary/50">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg" data-alt="A surreal digital artwork with glowing geometric patterns." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAJMC1i8F6QFMUDVh-4GQnVU97FoOptXQ0qeDEdCocWAdfAVyK1jVwpaIEGa07tGS3bxfdOT0LZwbbvUfMFAmJMr0tTggMHxJRDTlwB1EKurfQBA5RVo0y2v0TPCk0xVGjb1KZ929jbCkhnz1VNK1BwBl7msgH7DDfhSdcadXOiuntkknUXWpchiSOhfjxhmCc4i4vQHyTW8pq3vgtpYTCvyKOPEVzUcWvbbY5mQgQiWKNxCXJAc6cWTfFd9D-0ob6D4FsekbhQA0k");'></div>
+<div>
+<p class="text-lg font-medium leading-normal">Digital Dreams</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">9 pieces</p>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-200 dark:border-gray-800 mt-8">
+<h2 class="text-2xl font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-8">Unassigned Artworks</h2>
+<p class="text-gray-500 dark:text-gray-400 text-base font-normal leading-normal px-4 pb-4">Drag and drop these artworks into a series above.</p>
+<div class="grid grid-cols-[repeat(auto-fit,minmax(158px,1fr))] gap-4 p-4">
+<div class="flex flex-col gap-3 cursor-grab active:cursor-grabbing">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl transition-all hover:scale-105" data-alt="Abstract gradient from blue to purple." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA54-mE74Lz30qkkulrOlZx-YYyN8YZU-rXmzfYMXyJDdfXw_acJzabUdtWHazZZ6qmV7xAhDcy8H-foshmUq0lo0gdHFXXrxNVoLd2lpnQ6TS_SDE43UlDoSlHThqujQT7xnEnb3f4sDK8Pu5rDFM0izeOL8qH4lO7kM-YRd-yK5tdQ27NL1RyP7DHxn0m8jyODoVcbUFE4tapXf0cnx9AYgX8hXvSwoMN9mnXPcphedLu2gGntzlYcLijEpyck5_GbbC8SrE89ZM");'></div>
+</div>
+<div class="flex flex-col gap-3 cursor-grab active:cursor-grabbing">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl transition-all hover:scale-105" data-alt="Textured painting with thick brush strokes in earthy tones." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBCnEoStLV3vg598JCnkT05BW6oj6WyuSwcb6Fkw1R9PrCJ3ebN2B9byFlg1CwNK7S3SsOf5yRypSg3NT8Vu8XzidKv1PRrRlIS28LpqGb56hDqh0ihi1EpUYUW0Fg22XZJL9pJOHBdc_FWxD18hACZ4fSQqrZEHeeXpWfGjtIRb-H9psLrLJ64meczpQA9WLEpcv95oCXAHyAnkzDCtRrPfu1SLDOOc5QFxwt7w4T8ejOBwJ2Cbo4lIBDIoBzy4kVjXuR2UCNuLUI");'></div>
+</div>
+<div class="flex flex-col gap-3 cursor-grab active:cursor-grabbing">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl transition-all hover:scale-105" data-alt="A minimalist line drawing of a face." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA1eFor7rWyDs1QxDF5Ue22I27Fd0v0nge5bawhOKZXWncko_xqvsfc-aHcGYuZY37p2zv3gwCv39JMLumjZijmAxaELkMDZ0EMvLvAt4x_SPPoEEx6KpheoVXrFE-arNaMLSlVmnEzmzDb8MvVyOaf2rWQ5d5_juDAE3LKX7aXfTXNKMeb5On23TWMOwQ6NJvVNDXkw2QN_4BvRsiH5WzHOnVrAUF4XxILdGLmCXAvx1n4M0SVcwQq_rXesvC85Rd33t-fRqIRfF0");'></div>
+</div>
+<div class="flex flex-col gap-3 cursor-grab active:cursor-grabbing">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl transition-all hover:scale-105" data-alt="Geometric pattern in black and white." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCrKBmgWCVpnEWcrvOMM94uTJAZf4ORZGqQDfS-EujgT4DgQydH5uONif6FIyhIKDO6ZScyap9B6GDdETZAMXzheM4TZnhR7v9_X2KUVinyupBsH29Vy_XoXHxDk-r7LlfK9h95eXCNsdV2-gZZbtkvLquTaxXlFbhmPwgRsostVf79lq4lBwWuFQLYlvZBRzAljH5M3n4ailtiSpqfylSNEUsTzIRZcMx76_sQ7EXcftMu_1db3L2MnSpINFgsNZGZhd2CUDgnxMc");'></div>
+</div>
+<div class="flex flex-col gap-3 cursor-grab active:cursor-grabbing">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl transition-all hover:scale-105" data-alt="A photo of a colorful street art mural." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD-ipRrYwt6rRRjPzdzKub7QAOuA418t3ZLqBi1QMfVKkoHSe2jeofy8HzitOk6GZK2IwvB9Wga1uqoMKVJmJX0H4gmRoNUsUV532ckunztAG28vSG2XpmYqPdNNGIbU02rCFUw1C3urpzfDMYyOtsT7VFH7OZij4Zy5KYwWp1-DpuiPPGwyxkdTPR3u9MsL5gGoeghlKAtbZ8P4ZSbdruwW3dCiKNKatZ7kKPO1ZfqdiIYPVpwlerfnyQnOE6YNpA9TTLy0gUD5IQ");'></div>
+</div>
+<div class="flex flex-col gap-3 cursor-grab active:cursor-grabbing">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl transition-all hover:scale-105" data-alt="A watercolor painting of a serene forest." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDGlHL7aATmdHEo__BubDUzgmethGNgGtNTWif78k1843mjM3aURtuKQpl96wl_T92OM6LtlQJPYJiMrm3fCI1rI3bxZ2uDUPnND4RjYTQZuUs7rtfeDIfkyykewROKKjLYX61dx9HlZNb-lRXK7_v0265sE1K8cOlY92rN-JKJ7N7fgyotZ_R90xal2qAuqSMXo7zJAlsgVpj5aRFQcyQljPF401B_EaadEcmSTf_SwvWS2NLsqRFGfKvdH7zXeA6gbW0sLbYqsWg");'></div>
+</div>
+</div>
+<!-- Empty State Example -->
+<div class="text-center py-16 border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-xl mt-8">
+<span class="material-symbols-outlined text-6xl text-gray-400 dark:text-gray-600">check_circle</span>
+<h3 class="text-xl font-bold mt-4">All your art is organized!</h3>
+<p class="text-gray-500 dark:text-gray-400 mt-2">Upload new artwork to assign it to a series.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

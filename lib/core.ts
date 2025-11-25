@@ -13,12 +13,13 @@ export type { Params, ImageRec, VariationRec, Manifest };
 // === END SAFE EDIT ZONE ===
 
 const MANIFEST_PATH = 'manifest.json';
-const IMAGES_PATH = 'IMAGES';
-const THUMBS_PATH = path.join(IMAGES_PATH, '.thumbs');
+const UPLOADS_PATH = 'public/uploads';
+const THUMBS_PATH = 'public/thumbs';
+const IMAGES_PATH = 'public/IMAGES/ORIGINALS';
 
 // Ensure directories exist
 async function ensureDirectories() {
-  await fs.mkdir(IMAGES_PATH, { recursive: true });
+  await fs.mkdir(UPLOADS_PATH, { recursive: true });
   await fs.mkdir(THUMBS_PATH, { recursive: true });
 }
 
@@ -78,9 +79,9 @@ export async function listImages(): Promise<Manifest> {
   let manifestUpdated = false;
   
   for (const file of imageFiles) {
-    const existingImage = manifest.originals.find(img => img.path === `/IMAGES/${file}`);
+    const existingImage = manifest.originals.find(img => img.path === `/uploads/sources/${file}`);
     if (!existingImage) {
-      const fullPath = `/IMAGES/${file}`;
+      const fullPath = `/uploads/sources/${file}`;
       const probe = await probeImage(fullPath);
       const thumbPath = await ensureThumbnailSimple(fullPath);
       
@@ -105,7 +106,7 @@ export async function listImages(): Promise<Manifest> {
   return manifest;
 }
 
-// Generate variations using ComfyUI
+// Generate variations using OpenAI (deprecated - use /api/generate-preview)
 export async function createVariations(input: {
   sourceId: string;
   prompt: string;
@@ -113,69 +114,7 @@ export async function createVariations(input: {
   params: Params;
   batch: number;
 }, abortSignal?: AbortSignal): Promise<VariationRec[]> {
-  const manifest = await listImages();
-  const sourceImage = manifest.originals.find(img => img.id === input.sourceId);
-  
-  if (!sourceImage) {
-    throw new Error(`Source image ${input.sourceId} not found`);
-  }
-
-  // Call ComfyUI (placeholder implementation)
-  // Handle IMAGES folder - use root level, not public folder
-  const sourceImagePath = sourceImage.path.startsWith('/IMAGES/') 
-    ? path.join(process.cwd(), sourceImage.path.slice(1)) // Remove leading slash and join with cwd
-    : path.join('public', sourceImage.path);
-    
-  const comfyResults = await callComfyUI({
-    source_image: sourceImagePath,
-    prompt: input.prompt,
-    negative_prompt: input.negative_prompt || '',
-    ...input.params,
-    batch_size: input.batch
-  }, abortSignal);
-
-  const variations: VariationRec[] = [];
-  const timestamp = Date.now();
-
-  for (let i = 0; i < comfyResults.length; i++) {
-    const result = comfyResults[i];
-    const variationId = `var_${timestamp}_${i}_${Math.random().toString(36).substr(2, 6)}`;
-    
-    // Save to temporary storage instead of permanent storage
-    const tempResult = await saveVariationToTemp(
-      result.buffer,
-      input.params.seed || Math.floor(Math.random() * 1000000),
-      sourceImage.id
-    );
-    
-    const variation: VariationRec = {
-      id: variationId,
-      path: getTempFileUrl(tempResult.tempPath), // Use temp URL for serving
-      tempPath: tempResult.tempPath, // Store actual temp path
-      width: tempResult.metadata.width,
-      height: tempResult.metadata.height,
-      mime: tempResult.metadata.mime,
-      createdAt: timestamp,
-      type: "variation",
-      parentId: sourceImage.id,
-      thumb: tempResult.thumbPath,
-      saved: false,
-      isTemporary: true, // Mark as temporary
-      prompt: input.prompt,
-      negative_prompt: input.negative_prompt,
-      params: input.params
-    };
-    
-    variations.push(variation);
-  }
-
-  // Update manifest using centralized writer
-  const { writeManifest } = await import('./manifest');
-  const updatedManifest = await listImages();
-  updatedManifest.variations.push(...variations);
-  await writeManifest(updatedManifest);
-
-  return variations;
+  throw new Error('Use /api/generate-preview instead of createVariations');
 }
 
 // Toggle save status for a variation
@@ -271,186 +210,5 @@ export async function deleteVariation(id: string): Promise<void> {
     // Remove from manifest
     manifest.variations.splice(variationIndex, 1);
     await fs.writeFile(MANIFEST_PATH, JSON.stringify(manifest, null, 2));
-  }
-}
-
-// Copy and preprocess image to ComfyUI input directory
-async function copyImageToComfyUI(sourceImagePath: string): Promise<string> {
-  const comfyInputDir = path.join('ComfyUI', 'input');
-  
-  try {
-    // Ensure ComfyUI input directory exists
-    await fs.mkdir(comfyInputDir, { recursive: true });
-    
-    // Generate a unique filename for the image (always use PNG for processed images)
-    const timestamp = Date.now();
-    const filename = `input_${timestamp}.png`;
-    const destPath = path.join(comfyInputDir, filename);
-    
-    console.log(`🔄 Starting image preprocessing for ComfyUI: ${sourceImagePath}`);
-    
-    // First, probe the image to get its current dimensions
-    const imageInfo = await sharp(sourceImagePath).metadata();
-    console.log(`📏 Original image dimensions: ${imageInfo.width}x${imageInfo.height}`);
-    
-    // Memory safety: Never exceed 512px on any dimension for ComfyUI (very conservative)
-    const maxDimension = 512;
-    const safetyWidth = Math.min(imageInfo.width || 512, maxDimension);
-    const safetyHeight = Math.min(imageInfo.height || 512, maxDimension);
-    
-    console.log(`🎯 Target image dimensions: ${safetyWidth}x${safetyHeight}`);
-    
-    // Check if image is already small enough
-    if ((imageInfo.width || 0) <= 512 && (imageInfo.height || 0) <= 512) {
-      console.log(`✅ Image already small enough, copying as-is`);
-      await fs.copyFile(sourceImagePath, destPath);
-      return destPath;
-    }
-    
-    console.log(`🔧 Resizing image from ${imageInfo.width}x${imageInfo.height} to ${safetyWidth}x${safetyHeight}`);
-    
-    // Use sharp to resize to safe dimensions and convert to PNG
-    await sharp(sourceImagePath)
-      .resize(safetyWidth, safetyHeight, { 
-        fit: 'cover', // Use 'cover' to ensure exact dimensions
-        position: 'center',
-        kernel: sharp.kernel.lanczos3,
-        fastShrinkOnLoad: false
-      })
-      .png({ 
-        quality: 95, 
-        compressionLevel: 9,
-        progressive: false
-      })
-      .toFile(destPath);
-    
-    console.log(`✅ Successfully resized image: ${destPath}`);
-    
-    // Verify the processed image dimensions
-    const processedImageInfo = await sharp(destPath).metadata();
-    console.log(`🔍 Verified processed image: ${processedImageInfo.width}x${processedImageInfo.height}`);
-    
-    if ((processedImageInfo.width || 0) > 512 || (processedImageInfo.height || 0) > 512) {
-      throw new Error(`Processed image still too large: ${processedImageInfo.width}x${processedImageInfo.height}`);
-    }
-    
-    console.log(`🎉 Image preprocessing completed successfully`);
-    return destPath;
-    
-  } catch (error) {
-    console.error('❌ Image preprocessing failed:', error);
-    console.error('Sharp error details:', error);
-    
-    // For debugging, let's try a simpler approach
-    console.log('🔄 Attempting fallback: simple resize without advanced options');
-    try {
-      const timestamp = Date.now();
-      const filename = `input_${timestamp}.png`;
-      const destPath = path.join(comfyInputDir, filename);
-      
-      await sharp(sourceImagePath)
-        .resize(512, 512)
-        .png()
-        .toFile(destPath);
-      
-      const fallbackInfo = await sharp(destPath).metadata();
-      console.log(`✅ Fallback resize successful: ${fallbackInfo.width}x${fallbackInfo.height}`);
-      
-      if ((fallbackInfo.width || 0) > 512 || (fallbackInfo.height || 0) > 512) {
-        throw new Error(`Fallback resize still too large: ${fallbackInfo.width}x${fallbackInfo.height}`);
-      }
-      
-      return destPath;
-      
-    } catch (fallbackError) {
-      console.error('❌ Fallback resize also failed:', fallbackError);
-      
-      // Last resort: copy the original and let ComfyUI handle it with tiled operations
-      console.log('🚨 Last resort: copying original image (will rely on tiled VAE operations)');
-      const timestamp = Date.now();
-      const ext = path.extname(sourceImagePath);
-      const filename = `input_${timestamp}${ext}`;
-      const destPath = path.join(comfyInputDir, filename);
-      
-      await fs.copyFile(sourceImagePath, destPath);
-      
-      // But warn about potential memory issues
-      console.warn('⚠️ WARNING: Using original large image - this may cause memory issues if tiled VAE operations fail');
-      return destPath;
-    }
-  }
-}
-
-// ComfyUI integration (placeholder - implement based on your ComfyUI setup)
-async function callComfyUI(args: any, abortSignal?: AbortSignal): Promise<Array<{ buffer: Buffer }>> {
-  // Import the actual ComfyUI integration
-  const { runComfy } = await import('./comfy');
-  
-  console.log('Calling ComfyUI with args:', args);
-  
-  try {
-    // Copy the source image to ComfyUI input directory
-    const sourceImagePath = path.resolve(args.source_image);
-    const comfyImagePath = await copyImageToComfyUI(sourceImagePath);
-    
-    // Determine batch size and generate multiple seeds
-    const batchSize = args.batch_size || 4;
-    const seeds: number[] = [];
-    
-    for (let i = 0; i < batchSize; i++) {
-      if (args.seed) {
-        seeds.push(args.seed + i); // Use sequential seeds starting from provided seed
-      } else {
-        seeds.push(Math.floor(Math.random() * 1000000)); // Use random seeds
-      }
-    }
-    
-    // Map the arguments to the format expected by comfy.ts
-    const comfyArgs = {
-      // File paths - use the path in ComfyUI input directory
-      source_image: comfyImagePath,
-      
-      // Text prompts
-      prompt: args.prompt || '',
-      negative_prompt: args.negative_prompt || '',
-      
-      // Generation settings - use memory-safe defaults for SDXL on Mac
-      steps: args.steps || 20, // Use provided steps or default to 20
-      guidance_scale: args.guidance_scale || 3.0,
-      denoise_strength: args.denoise_strength || 0.5,
-      seed: seeds[0], // Keep the first seed for single generation compatibility
-      seeds: seeds, // Use all seeds for batch generation
-      batch_size: batchSize,
-      width: args.width || 1024, // Use provided width or default to 1024
-      height: args.height || 1024, // Use provided height or default to 1024
-      
-      // IP Adapter settings
-      ip_weight: args.ip_adapter_weight || 0.8,
-      ip_adapter_style_weight: args.ip_adapter_style_weight || 0.75,
-      ip_adapter_color_weight: args.ip_adapter_color_weight || 0.85,
-      
-      // ControlNet settings
-      use_controlnet: args.controlnet?.type !== 'none',
-      controlnet_type: (args.controlnet?.type || 'lineart') as "lineart" | "softedge" | "reference",
-      controlnet_weight: args.controlnet?.weight || 0.5,
-      
-      // Remove speed_mode - no longer used
-    };
-    
-    console.log('Mapped ComfyUI args:', comfyArgs);
-    
-    // Call the actual ComfyUI function with batch generation
-    const buffers = await runComfy(comfyArgs, abortSignal);
-    
-    // Transform the buffers to the expected format
-    return buffers.map(buffer => ({ buffer }));
-  } catch (error) {
-    console.error('ComfyUI call failed:', error);
-    console.error('ComfyUI call error details:', {
-      message: error instanceof Error ? error.message : 'Unknown error',
-      stack: error instanceof Error ? error.stack : 'No stack trace',
-      args: args
-    });
-    throw error;
   }
 }

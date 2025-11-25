@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createVariations, toggleSave, deleteVariation } from '@/lib/core';
+import { toggleSave, deleteVariation } from '@/lib/core';
 import { readManifest, writeManifest, getLearningMode, recordParameterAction, generateParamHash } from '@/lib/manifest';
 
 // GET /api/variations?parentId=123&showSaved=true
@@ -61,74 +61,7 @@ export async function GET(request: NextRequest) {
 
 // POST /api/variations - Generate new variations
 export async function POST(request: NextRequest) {
-  try {
-    // Create AbortController from request signal
-    const abortController = new AbortController();
-    
-    // Handle request cancellation
-    request.signal?.addEventListener('abort', () => {
-      abortController.abort();
-    });
-
-    const body = await request.json();
-    const { sourceId, prompt, negative_prompt, params, batch } = body;
-
-    if (!sourceId || !prompt) {
-      return NextResponse.json(
-        { error: 'Missing required fields: sourceId, prompt' },
-        { status: 400 }
-      );
-    }
-
-    const variations = await createVariations({
-      sourceId,
-      prompt,
-      negative_prompt,
-      params,
-      batch: batch || 4
-    }, abortController.signal);
-
-    return NextResponse.json({
-      variations: variations.map(v => ({
-        id: v.id,
-        path: v.path,
-        thumb: v.thumb,
-        parentId: v.parentId,
-        saved: v.saved
-      }))
-    });
-  } catch (error) {
-    // Handle cancellation gracefully
-    if (error instanceof Error && error.message.includes('aborted')) {
-      return NextResponse.json(
-        { error: 'Generation cancelled by user', cancelled: true },
-        { status: 200 } // Return 200 for cancellation, not an error
-      );
-    }
-    
-    // Handle ComfyUI connectivity issues specifically
-    if (error instanceof Error && error.message.includes('ComfyUI is not reachable')) {
-      return NextResponse.json(
-        { 
-          error: 'ComfyUI is not running',
-          message: 'Please start ComfyUI by running: npm run dev:comfy',
-          details: 'ComfyUI server is required for image generation',
-          action: 'start_comfyui'
-        },
-        { status: 503 } // Service Unavailable
-      );
-    }
-    
-    console.error('Error creating variations:', error);
-    console.error('Error details:', {
-      message: error instanceof Error ? error.message : 'Unknown error',
-      stack: error instanceof Error ? error.stack : 'No stack trace'
-    });
-    return NextResponse.json(
-      { error: 'Failed to generate variations', details: error instanceof Error ? error.message : 'Unknown error' },
-      { status: 500 }
-    );
-  }
+  return NextResponse.json({ error: 'Deprecated. Use /api/generate-preview and /api/commit.' }, { status: 410 });
 }
 
 // PUT /api/variations - Toggle save status

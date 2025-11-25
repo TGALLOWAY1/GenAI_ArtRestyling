@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Variation Generation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1919e6",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111118",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-dark font-display">
+<div class="flex h-screen">
+<!-- Side Navigation -->
+<aside class="w-64 bg-[#111118] p-4 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-3 mb-8">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuADP0uZnP9aEyyyDjwwSM1tDbCpUdbSWXn02qU9CbJFzgr86YOqe8EV-SQcL-hJyllD35bI03JTPeSEm5yS9kbFG75xVQTo2LVs76U966EKI9Pn5rmXf-84bIe36ts_377Wp-2Lu4NnWahrVHdt-l2kRSagpHYLX1_9EPwkUB_CgDX87RkyoYwetmsRS4YGFWuqpLG5oBzoHZ66RnjlHsrfjSh1IPJATVHWqYRVq3HhTNZDqyHmFOWHZUNkkTa8pKYbukJ5wEJ14E8");'></div>
+<div>
+<h1 class="text-white text-base font-medium">John Doe</h1>
+<p class="text-[#9d9db8] text-sm">john.doe@email.com</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 text-white" href="#">
+<span class="material-symbols-outlined">home</span>
+<span>Home</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-white" href="#">
+<span class="material-symbols-outlined">palette</span>
+<span>My Arts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary text-white" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span>AI Generator</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-white" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<button class="w-full h-10 px-4 bg-primary text-white text-sm font-bold rounded-lg flex items-center justify-center">
+<span>Upload Art</span>
+</button>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-8 overflow-y-auto">
+<header class="mb-8">
+<h1 class="text-white text-4xl font-black tracking-[-0.033em]">AI Variation Generation</h1>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+<!-- Left Panel: Original Artwork -->
+<div class="bg-[#1a1a24] p-6 rounded-xl">
+<h2 class="text-white text-lg font-bold mb-4">Your Original Artwork</h2>
+<div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden">
+<img alt="Original floral still life painting" class="object-cover w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3ZFLBvIVJflH42wVCEE8a82yuCagToBMN6xzuyiaQw_wLkeR94dydNLzl3eCN3GaJaaUPwwLh19cgLoX6GaeCEwt9-waCdB4LDfIRP1vbxtjXs3w57fnA2CdcXUCpBYUaPi4hNwNtwp4k-yK9t9PIHomPgCPriq3VwqU1BGQK2sM_SDOyqZzGDczkRqPtay7LFNYC6iOvmCjOprJSHR5_rW_N295Oi3B0CLFG_m2fO8upVpGJ_abD9LDTo5Bvd_Ys5iL90OqSUD8"/>
+</div>
+</div>
+<!-- Right Panel: AI-Generated Variation -->
+<div class="bg-[#1a1a24] p-6 rounded-xl">
+<h2 class="text-white text-lg font-bold mb-4">AI-Generated Variation</h2>
+<div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden bg-[#292938] flex items-center justify-center">
+<p class="text-[#9d9db8]">Your new creation will appear here</p>
+</div>
+</div>
+</div>
+<!-- Controls -->
+<div class="bg-[#1a1a24] p-6 rounded-xl">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div>
+<label class="block text-white text-base font-medium mb-2">Prompt</label>
+<textarea class="w-full min-h-36 resize-none rounded-lg text-white bg-[#292938] p-4 border-none focus:ring-2 focus:ring-primary placeholder:text-[#9d9db8]" placeholder="Describe the transformation you want to see... e.g., 'A vibrant cyberpunk city street at night'"></textarea>
+</div>
+<div>
+<h3 class="text-white text-base font-medium mb-2">Quick Styles</h3>
+<div class="flex flex-wrap gap-3">
+<button class="h-8 px-4 rounded-lg bg-[#292938] text-white text-sm font-medium hover:bg-primary/50 transition-colors">Impressionistic</button>
+<button class="h-8 px-4 rounded-lg bg-[#292938] text-white text-sm font-medium hover:bg-primary/50 transition-colors">Cyberpunk</button>
+<button class="h-8 px-4 rounded-lg bg-[#292938] text-white text-sm font-medium hover:bg-primary/50 transition-colors">Watercolor</button>
+<button class="h-8 px-4 rounded-lg bg-[#292938] text-white text-sm font-medium hover:bg-primary/50 transition-colors">Abstract</button>
+<button class="h-8 px-4 rounded-lg bg-[#292938] text-white text-sm font-medium hover:bg-primary/50 transition-colors">Minimalist</button>
+<button class="h-8 px-4 rounded-lg bg-[#292938] text-white text-sm font-medium hover:bg-primary/50 transition-colors">Surreal</button>
+</div>
+<div class="mt-6 flex gap-4">
+<button class="flex-1 h-12 px-6 bg-primary text-white text-base font-bold rounded-lg flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span>Generate</span>
+</button>
+<button class="flex-1 h-12 px-6 bg-[#292938] text-white text-base font-bold rounded-lg flex items-center justify-center gap-2" disabled="">
+<span class="material-symbols-outlined">save</span>
+<span>Save to Gallery</span>
+</button>
+</div>
+<p class="text-[#9d9db8] text-xs mt-4 text-center">Tip: Use descriptive language and mention specific artists or styles for better results.</p>
+</div>
+</div>
+</div>
+<!-- Thumbnail Gallery -->
+<div class="mt-8">
+<h3 class="text-white text-lg font-bold mb-4">Generated Variations</h3>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+<div class="aspect-square rounded-lg bg-center bg-cover" data-alt="Abstract variation of floral painting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCSEf7ciQtNK_bLd5sVNSN8-uS7Tf_WRp_tE5zVh6sZ6bTG7hIGtzQAsg9qtKSSONsOuKGpgxmO3AAAlc6LoPXjDQ6bKwmyqKIJHcPDRGguurhbOAk9mxz98pgRYIxj3JI7XekmzUB04QcOB61itlWpHPlDMXgGvuuo4t0Vpw8PL5Ugfc79bxxfpqkN3uxmDw_5S1YZ-XOX7h90xkpgy4B4WZZ6R8tLGRGVBxcFRq-f3IXwlJRR5gOjpP2bJuNThfXDsondHbE3LGo')"></div>
+<div class="aspect-square rounded-lg bg-center bg-cover" data-alt="Cyberpunk variation of floral painting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA1Jv8xjYuQVij6iFdBLNS2fA4BFkSEd_OdpYytnkQVA5erHl-QX0rAH1BXNQNLC_u0HDVgvhcZOTh7Jr98wbKaAxmwODa47Vb7mIuAqULmE1nS_xJ05FjDwmEnKeYqZHfq02yZhkOQpK-tWXDtIk-1FQMSu1yzhHtiOteK5La4Tdah1m8nS-vhaGlE933zev0i66fnJXZxQu8zlmxExy_UGfRJC5vrvIkkf8BR__YnzJUsLVScGvLzj3nuZfFCoo44ip1fjp3vcDo')"></div>
+<div class="aspect-square rounded-lg bg-[#292938]"></div>
+<div class="aspect-square rounded-lg bg-[#292938]"></div>
+<div class="aspect-square rounded-lg bg-[#292938]"></div>
+<div class="aspect-square rounded-lg bg-[#292938]"></div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

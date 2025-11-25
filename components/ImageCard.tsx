@@ -4,7 +4,7 @@ import { useState, useCallback } from 'react';
 import Image from 'next/image';
 import { GalleryItem } from '@/lib/types';
 import { mediaUrl, getFilename, getAspectRatio } from '@/lib/media-client';
-import SkeletonImage from './ui/SkeletonImage';
+// import SkeletonImage from './ui/SkeletonImage';
 
 interface ImageCardProps {
   item: GalleryItem;
@@ -66,31 +66,31 @@ export default function ImageCard({
       case 'grid':
         return {
           width: tileSize,
-          height: tileSize,
-          objectFit: 'cover' as const
+          height: Math.round(tileSize / aspectRatio),
+          objectFit: 'contain' as const
         };
         
       case 'masonry':
         return {
           width: tileSize,
-          height: tileSize / aspectRatio,
-          objectFit: 'cover' as const
+          height: Math.round(tileSize / aspectRatio),
+          objectFit: 'contain' as const
         };
         
       case 'justified':
         const targetHeight = tileSize;
         const targetWidth = targetHeight * aspectRatio;
         return {
-          width: targetWidth,
+          width: Math.round(targetWidth),
           height: targetHeight,
-          objectFit: 'cover' as const
+          objectFit: 'contain' as const
         };
         
       default:
         return {
           width: tileSize,
-          height: tileSize,
-          objectFit: 'cover' as const
+          height: Math.round(tileSize / aspectRatio),
+          objectFit: 'contain' as const
         };
     }
   };
@@ -105,13 +105,12 @@ export default function ImageCard({
         style={displayStyle}
         onClick={handleClick}
       >
-        <SkeletonImage 
-          fileName={item.path}
-          error={true}
-          message="Image failed to load"
-          width={displayStyle.width}
-          height={displayStyle.height}
-        />
+        <div 
+          className="flex items-center justify-center bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400"
+          style={{ width: displayStyle.width, height: displayStyle.height }}
+        >
+          Image failed to load
+        </div>
       </div>
     );
   }
@@ -130,7 +129,7 @@ export default function ImageCard({
           style={displayStyle}
           onError={handleFallbackError}
           onLoad={handleImageLoad}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain"
         />
         
         {!imageLoaded && (
@@ -152,8 +151,9 @@ export default function ImageCard({
       <Image
         src={mediaUrl(item.path)}
         alt={`${item.type} ${item.id}`}
-        fill
-        style={{ objectFit: 'cover' }}
+        width={displayStyle.width}
+        height={displayStyle.height}
+        style={{ objectFit: 'contain' }}
         onError={handleImageError}
         onLoad={handleImageLoad}
         sizes={layoutMode === 'grid' ? `${tileSize}px` : '(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw'}

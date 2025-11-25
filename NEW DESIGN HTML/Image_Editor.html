@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Image Adjustment Tool</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#1919e6",
+                "background-light": "#f6f6f8",
+                "background-dark": "#111121",
+              },
+              fontFamily: {
+                "display": ["Space Grotesk", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-screen min-h-screen w-full flex-col dark group/design-root overflow-hidden">
+<div class="flex h-full grow">
+<div class="flex h-full min-h-0 flex-col justify-between bg-background-light dark:bg-[#1a1a2e] p-4 border-r border-gray-200 dark:border-gray-700">
+<div class="flex flex-col gap-4">
+<div class="flex gap-3 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAfwZ2Yq1kVPfAekskAUh9quafqtTl70V6tjlVAj8oE1a0My_6UQwqjnI1Lvpa_OMYRDbqfApgI9MSQLzOsKyb5uGysV0EnN_M5KbNxV1YWpTDAHlzk5nPU4N3S6JlGkknMPVC1DYwP5x0Kwz-EnoJ9orQ3_E4kkRiZ6Kr0bf0lKx6SLOP8JYZqW28ZAkq9ermkVYW35xlTbv7jNlZX3SgQ58X82F1fI2k0j9wIbGL1fWGxaFYwyCChmnL8a8rGKVeXJulGZ-taB5E");'></div>
+<div class="flex flex-col">
+<h1 class="text-gray-800 dark:text-white text-base font-medium leading-normal">Your Project</h1>
+<p class="text-gray-500 dark:text-[#9d9db8] text-sm font-normal leading-normal">Untitled</p>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-[#292938] cursor-pointer">
+<span class="material-symbols-outlined text-gray-700 dark:text-white">crop</span>
+<p class="text-gray-800 dark:text-white text-sm font-medium leading-normal">Crop</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-[#292938] cursor-pointer">
+<span class="material-symbols-outlined text-gray-700 dark:text-white">rotate_right</span>
+<p class="text-gray-800 dark:text-white text-sm font-medium leading-normal">Rotate</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-[#292938] cursor-pointer">
+<span class="material-symbols-outlined text-gray-700 dark:text-white">aspect_ratio</span>
+<p class="text-gray-800 dark:text-white text-sm font-medium leading-normal">Tilt/Skew</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-[#292938] cursor-pointer">
+<span class="material-symbols-outlined text-gray-700 dark:text-white">palette</span>
+<p class="text-gray-800 dark:text-white text-sm font-medium leading-normal">Color Palette</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 dark:bg-primary/30">
+<span class="material-symbols-outlined text-primary dark:text-white">auto_awesome_motion</span>
+<p class="text-primary dark:text-white text-sm font-medium leading-normal">Edge Detection</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-1 flex-col">
+<div class="flex justify-between items-center gap-2 px-4 py-3 border-b border-gray-200 dark:border-gray-700">
+<div class="flex gap-2">
+<button class="p-2 text-gray-600 dark:text-white rounded-md hover:bg-gray-200 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined">save</span>
+</button>
+<button class="p-2 text-gray-600 dark:text-white rounded-md hover:bg-gray-200 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined">download</span>
+</button>
+<button class="p-2 text-gray-600 dark:text-white rounded-md hover:bg-gray-200 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined">undo</span>
+</button>
+<button class="p-2 text-gray-600 dark:text-white rounded-md hover:bg-gray-200 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined">redo</span>
+</button>
+</div>
+</div>
+<div class="flex flex-1 justify-center items-center p-8 bg-background-light dark:bg-background-dark">
+<div class="w-full h-full bg-center bg-no-repeat bg-contain rounded-lg" data-alt="An abstract artwork with vibrant colors and fluid shapes, illustrating the tool's capabilities on a complex image." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCguRz4mq7v-0yhd1J_dERxUGizMaXdq_aA0gaV45Xf0QoTsUn_d3JMw8A8K9j84jqC0uMrL55r7fkNzXm_hfUPr4ckqqNSA2r7Z0mW2T-UccifNBOZ0JgVwJe32RD4IuFl0NSFFbBmyzO_KWX6lUSgNROv8Jk-3oGzQZOVFxvk_y1QR3wO3-W9cq8s5MKAmUMAy6B1IVsaUAgNRK3bhTKEi_Erv3VoAzR0XfDIw3-eAyExpEfy7WvFvQ5YXuNfgguKru5UgHyw2MU");'></div>
+</div>
+</div>
+<div class="w-80 bg-background-light dark:bg-[#1a1a2e] border-l border-gray-200 dark:border-gray-700 flex flex-col">
+<h2 class="text-gray-800 dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Tool Options</h2>
+<div class="@container p-4">
+<div class="relative flex w-full flex-col items-start justify-between gap-3">
+<div class="flex w-full shrink-[3] items-center justify-between">
+<p class="text-gray-800 dark:text-white text-base font-medium leading-normal">Edge Detection Threshold</p>
+<p class="text-gray-600 dark:text-gray-300 text-sm font-normal leading-normal">50</p>
+</div>
+<div class="flex h-4 w-full items-center gap-4">
+<div class="flex h-2 flex-1 rounded-sm bg-gray-300 dark:bg-[#3c3c53]">
+<div class="h-full w-[50%] rounded-sm bg-primary"></div>
+<div class="relative">
+<div class="absolute -left-2 -top-1.5 size-5 rounded-full bg-primary ring-2 ring-background-light dark:ring-background-dark cursor-pointer"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-200 dark:border-gray-700 mt-4">
+<h2 class="text-gray-800 dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Color Palette</h2>
+<div class="p-4 grid grid-cols-5 gap-3">
+<div class="w-10 h-10 rounded-full bg-[#FF5733]" data-alt="Vibrant orange color swatch"></div>
+<div class="w-10 h-10 rounded-full bg-[#33FF57]" data-alt="Bright green color swatch"></div>
+<div class="w-10 h-10 rounded-full bg-[#3357FF]" data-alt="Deep blue color swatch"></div>
+<div class="w-10 h-10 rounded-full bg-[#FF33A1]" data-alt="Hot pink color swatch"></div>
+<div class="w-10 h-10 rounded-full bg-[#A133FF]" data-alt="Rich purple color swatch"></div>
+<div class="w-10 h-10 rounded-full bg-[#FFFF33]" data-alt="Bright yellow color swatch"></div>
+<div class="w-10 h-10 rounded-full bg-[#33FFF3]" data-alt="Cyan color swatch"></div>
+<div class="w-10 h-10 rounded-full bg-[#FF9633]" data-alt="Tangerine orange color swatch"></div>
+</div>
+<div class="px-4 mt-2">
+<button class="w-full py-2 px-4 bg-primary text-white rounded-md text-sm font-medium hover:bg-primary/90">Copy HEX</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

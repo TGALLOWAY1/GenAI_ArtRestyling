@@ -1,347 +1,227 @@
-# Development Guide
+# Development Guide - AI Art Minimal
 
-This guide covers all aspects of development workflow, troubleshooting, and server management for the AI Art Minimal project.
-
-## Quick Start
-
-### Start Development Server (with ComfyUI)
-```bash
-# Standard start (kills existing processes and starts both servers)
-npm run dev
-
-# Clean start (same as above)
-npm run dev:clean
-```
-
-### Start Lab Server (with ComfyUI)
-```bash
-# Standard start
-npm run dev:lab
-
-# Clean start
-npm run dev:lab:clean
-```
-
-### Start Next.js Only (without ComfyUI)
-```bash
-# If you want to run Next.js without ComfyUI management
-npm run dev:nextjs
-npm run dev:lab:nextjs
-```
-
-## ComfyUI Management
+## Getting Started
 
 ### Prerequisites
-1. **Install ComfyUI** in a directory of your choice
-2. **Set the COMFY_PATH environment variable** to point to your ComfyUI directory
+- Node.js 18 or higher
+- npm or yarn package manager
+- OpenAI API key
 
-```bash
-# Example: Set ComfyUI path
-export COMFY_PATH=/path/to/ComfyUI
+### Setup
+1. Clone the repository
+2. Install dependencies: `npm install`
+3. Copy environment file: `cp .env.local.example .env.local`
+4. Add your OpenAI API key to `.env.local`
+5. Start development server: `npm run dev`
 
-# Or add to your shell profile (.bashrc, .zshrc, etc.)
-echo 'export COMFY_PATH=/path/to/ComfyUI' >> ~/.bashrc
-```
+## Available Scripts
 
-### ComfyUI Requirements
-Make sure ComfyUI dependencies are installed:
-```bash
-cd $COMFY_PATH
-pip install -r requirements.txt
-```
+- `npm run dev` - Start development server (kills existing processes)
+- `npm run dev:guided` - Guided startup with dependency checking
+- `npm run dev:clean` - Clean startup without hostname binding
+- `npm run kill:port` - Kill any existing server on port 3000
+- `npm run kill:all` - Kill processes on ports 3000 and 3001
+- `npm run reset` - Kill all processes and clear Next.js cache
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
 
-### ComfyUI Setup
+## Project Structure
 
-#### Quick Fix for "No model checkpoints found" Error
+### Pages (App Router)
+- `/` - Main gallery with series grouping
+- `/generate/[id]` - AI variation generator
+- `/editor/[id]` - Basic image editor
+- `/series` - Series management
+- `/image/[id]` - Image detail view
 
-If you're getting an error when trying to generate variations, it's likely because ComfyUI doesn't have any AI models installed.
+### Components
+- `components/shared/` - Header and Sidebar components
+- `components/Gallery.tsx` - Main gallery grid
+- `components/ui/` - Reusable UI components
 
-**Option 1: Automatic Download (Recommended)**
-```bash
-node scripts/download-model.js sdxl-base
-```
+### API Routes
+- `/api/images` - CRUD operations for images
+- `/api/upload` - File upload handling
+- `/api/generate` - OpenAI integration
+- `/api/series` - Series management
+- `/api/media/[...slug]` - Image serving
 
-**Option 2: Manual Download**
-1. Download a Stable Diffusion model from Hugging Face:
-   - **SDXL Base** (recommended): https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0
-   - **SD 1.5** (smaller): https://huggingface.co/runwayml/stable-diffusion-v1-5
-
-2. Place the `.safetensors` file in `ComfyUI/models/checkpoints/`
-
-3. Restart ComfyUI if it's running
-
-**Option 3: Use Different Model**
-```bash
-export SDXL_CKPT="your-model-name.safetensors"
-```
-
-### Health Check
-```bash
-curl http://localhost:3000/api/comfy-health
-```
-
-This will tell you:
-- If ComfyUI is running
-- What models are available
-- Any setup issues
-
-## Server Management Commands
-
-### Kill Processes
-```bash
-# Kill main dev server (port 3000)
-npm run kill:dev
-
-# Kill lab server (port 3001)
-npm run kill:lab
-
-# Kill ComfyUI server (port 8188)
-npm run kill:comfy
-
-# Kill all servers (Next.js + ComfyUI)
-npm run kill:all
-```
-
-### Manual Port Cleanup
-```bash
-# Kill process on specific port
-lsof -ti:3000 | xargs kill -9
-
-# Kill process on lab port
-lsof -ti:3001 | xargs kill -9
-
-# Kill ComfyUI process
-lsof -ti:8188 | xargs kill -9
-```
-
-## Troubleshooting
-
-### "Generate 4" Not Working
-
-**Issue: "ComfyUI is not reachable" Error**
-
-Symptoms:
-- Generate 4 button fails immediately
-- Error message: "ComfyUI is not reachable at http://127.0.0.1:8188"
-- No images are generated
-
-**Solutions (in order):**
-1. **Quick Fix**: Run `npm run dev:comfy`
-2. **Verify**: Run `npm run health:comfy`
-3. **Full Restart**: Run `npm run kill:all && npm run dev`
-4. **Check Port**: Ensure port 8188 is not used by other services
-
-### ComfyUI Starts But Generation Fails
-
-**Check these in order:**
-1. **Models**: Verify SDXL checkpoint is in `ComfyUI/models/checkpoints/`
-2. **IP-Adapter**: Ensure IP-Adapter weights are in `ComfyUI/models/ipadapter/`
-3. **Memory**: Check GPU memory usage, reduce batch size if needed
-4. **Logs**: Check ComfyUI console output for specific errors
-
-### ComfyUI Generation Errors
-
-**Current Issue: "Broken pipe" Error**
-
-The generation is failing with a "Broken pipe" error in the progress bar (tqdm) during the sampling process. This is a common issue with ComfyUI in certain environments.
-
-**Solutions Implemented:**
-- **EXIF Data Stripping**: Removes problematic metadata from JPEG files
-- **Image Resizing**: Automatically resizes large images to 1024x1024 max
-- **Format Conversion**: Converts to PNG for better ComfyUI compatibility
-- **Progress Bar Error Detection**: Detects broken pipe errors
-- **Output Checking**: Checks if generation completed despite error
-- **Graceful Fallback**: Attempts to extract images even with progress bar errors
-- **Changed Sampler**: Switched from "euler" to "dpmpp_2m" for better stability
-- **Reduced Steps**: Using 4 steps for faster generation
-
-**Manual Solutions:**
-```bash
-# Option 1: Restart ComfyUI
-pkill -f "python.*main.py"
-cd ComfyUI
-python main.py --listen 127.0.0.1 --port 8188
-
-# Option 2: Use Different Environment
-cd ComfyUI
-python main.py --listen 127.0.0.1 --port 8188 --disable-auto-launch
-
-# Option 3: Check System Resources
-free -h
-nvidia-smi
-```
-
-### Port Already in Use
-If you see `EADDRINUSE` errors:
-
-1. **Quick fix**: Use the clean start commands
-   ```bash
-   npm run dev:clean
-   ```
-
-2. **Manual cleanup**: Kill processes manually
-   ```bash
-   npm run kill:all
-   ```
-
-3. **Check what's using the ports**:
-   ```bash
-   lsof -i:3000
-   lsof -i:3001
-   lsof -i:8188
-   ```
-
-### ComfyUI Won't Start
-1. Check if conda environment exists: `conda env list`
-2. Verify ComfyUI directory exists: `ls ComfyUI/`
-3. Check Python dependencies: `pip list | grep torch`
-4. Try ultra-low memory mode: `npm run dev:comfy:ultra`
-
-### Server Won't Start
-1. Ensure no other processes are using the ports
-2. Check for any Node.js processes that might be stuck
-3. Try restarting your terminal
-4. Use the server manager script for better error handling
-5. Verify ComfyUI is properly installed and accessible
-
-## Environment Variables
-
-Ensure these are set in `.env.local`:
-```
-COMFY_URL=http://127.0.0.1:8188
-UPLOAD_DIR=public/uploads
-MAX_SIZE_MB=8
-MAX_DIM=2048
-DRAFT_STEPS=4
-REFINE_STEPS=24
-COMFY_PATH=/path/to/ComfyUI
-```
-
-## Common Commands Reference
-
-| Command | Purpose |
-|---------|---------|
-| `npm run dev` | Start both Next.js and ComfyUI |
-| `npm run dev:comfy` | Start ComfyUI only |
-| `npm run dev:nextjs` | Start Next.js only |
-| `npm run health:comfy` | Check ComfyUI status |
-| `npm run kill:all` | Stop all services |
-| `npm run dev:comfy:ultra` | Start ComfyUI with ultra-low memory settings |
+### Core Libraries
+- `lib/types.ts` - TypeScript definitions
+- `lib/dalle.ts` - OpenAI DALL-E integration
+- `lib/manifest.ts` - JSON data persistence
+- `lib/media.ts` - Image serving utilities
 
 ## Development Workflow
 
-### Recommended Workflow
-1. **First time setup**:
-   ```bash
-   # Set ComfyUI path
-   export COMFY_PATH=/path/to/ComfyUI
-   
-   # Install dependencies
-   npm install
-   
-   # Start both servers
-   npm run dev:clean
-   ```
+### Adding New Features
+1. Create feature branch from main
+2. Implement changes with proper TypeScript types
+3. Test functionality manually
+4. Update documentation if needed
+5. Submit pull request
 
-2. **Daily development**:
-   ```bash
-   # Start with clean slate (kills all processes and restarts)
-   npm run dev:clean
-   ```
+### Code Standards
+- Use TypeScript strict mode
+- Follow ESLint configuration
+- Write descriptive commit messages
+- Include proper error handling
+- Use semantic HTML elements
 
-3. **When switching between main and lab**:
-   ```bash
-   # Stop all servers
-   npm run kill:all
-   
-   # Start desired server
-   npm run dev:clean        # for main gallery
-   npm run dev:lab:clean    # for lab interface
-   ```
+### Testing
+- Manual testing for UI workflows
+- Unit tests for utility functions
+- API route testing
+- Cross-browser compatibility
 
-4. **When ComfyUI needs restart**:
-   ```bash
-   # Kill just ComfyUI
-   npm run kill:comfy
-   
-   # Restart everything
-   npm run dev:clean
-   ```
+## Environment Configuration
 
-## Error Prevention Rules
-
-### Rule 1: Always Use `npm run dev`
-- This ensures both services start together
-- Prevents the most common "Generate 4" failure
-
-### Rule 2: Check Health Before Testing
-- Run `npm run health:comfy` before testing generation
-- Verify ComfyUI responds with HTML content
-
-### Rule 3: Handle Port Conflicts
-- If port 8188 is busy, ComfyUI won't start
-- Use `npm run kill:all` to free up ports
-- Check for other ComfyUI instances running
-
-### Rule 4: Monitor Resource Usage
-- ComfyUI requires significant GPU memory
-- Reduce batch size if generation fails
-- Use `npm run dev:comfy:ultra` for low-memory systems
-
-## Port Configuration
-
-- **Main Gallery**: http://127.0.0.1:3000
-- **Lab Interface**: http://127.0.0.1:3001
-- **ComfyUI**: http://127.0.0.1:8188
-
-All servers can run simultaneously. The server manager script ensures ComfyUI starts before Next.js to avoid connection issues.
-
-## Testing
-
-### Test Generation Workflow
+### Required Variables
 ```bash
-npm run test:workflow
+OPENAI_API_KEY=sk-your-key-here
+UPLOAD_DIR=public/uploads
+MAX_SIZE_MB=8
+MAX_DIM=2048
 ```
 
-### Test ComfyUI Health
+### Optional Variables
 ```bash
-npm run health:comfy
+NODE_ENV=development
+PORT=3000
 ```
 
-### Test Memory-Safe Generation
+## Common Tasks
+
+### Adding a New Page
+1. Create directory in `app/`
+2. Add `page.tsx` with proper metadata
+3. Implement component with TypeScript
+4. Add navigation links if needed
+5. Test routing and functionality
+
+### Adding API Route
+1. Create route file in `app/api/`
+2. Implement handler with proper types
+3. Add error handling
+4. Test with API client
+5. Update documentation
+
+### Styling Guidelines
+- Use Tailwind CSS classes
+- Follow design system colors
+- Maintain responsive design
+- Use Material Symbols for icons
+- Implement dark mode support
+
+## Troubleshooting
+
+### Common Issues
+
+**Port Already in Use (EADDRINUSE)**
+- Run `npm run kill:port` to kill existing processes
+- Or use `npm run reset` for a complete cleanup
+- Check if another Next.js app is running: `lsof -ti:3000`
+
+**Build Errors**
+- Check TypeScript types
+- Verify import paths
+- Ensure all dependencies installed
+- Run `npm run reset` to clear cache
+
+**API Errors**
+- Verify environment variables
+- Check OpenAI API key validity
+- Review error logs in console
+
+**Image Upload Issues**
+- Check file size limits
+- Verify supported formats
+- Ensure upload directory exists
+
+**Styling Problems**
+- Verify Tailwind classes
+- Check CSS import order
+- Ensure proper responsive classes
+
+**Server Won't Start**
+- Try `npm run dev:guided` for guided startup
+- Check Node.js version (requires 18+)
+- Run `npm install` to ensure dependencies are installed
+
+### Debug Mode
+- Use browser dev tools
+- Check network tab for API calls
+- Review console for errors
+- Use React DevTools for component state
+
+## Performance Optimization
+
+### Image Handling
+- Generate thumbnails for large images
+- Use appropriate image formats
+- Implement lazy loading
+- Optimize file sizes
+
+### Bundle Size
+- Use dynamic imports for large components
+- Tree-shake unused code
+- Optimize dependencies
+- Monitor bundle analyzer
+
+### Caching
+- Cache static assets
+- Implement proper headers
+- Use CDN for images
+- Optimize API responses
+
+## Deployment
+
+### Production Build
 ```bash
-node scripts/test-memory-safe-generation.js
+npm run build
+npm run start
 ```
 
-## Model Recommendations
+### Environment Setup
+- Set production environment variables
+- Configure proper file permissions
+- Set up monitoring and logging
+- Test all functionality
 
-- **SDXL Base**: Best quality, larger file size (6.6GB)
-- **SD 1.5**: Good quality, smaller file size (4.3GB)
-- **SDXL Lightning**: Fast generation, requires LoRA setup
+### Security Considerations
+- Validate all inputs
+- Sanitize file uploads
+- Protect API keys
+- Use HTTPS in production
 
-For this project, SDXL Base is recommended as it provides the best results for style-consistent variations.
+## Contributing
 
-## Debug Mode
+### Pull Request Process
+1. Fork repository
+2. Create feature branch
+3. Make changes with tests
+4. Update documentation
+5. Submit pull request
 
-### Environment Variables for Debug
-```env
-THUMB_DEBUG=1              # Enable verbose thumbnail logs
-THUMB_REPAIR=1             # Auto-repair black thumbnails  
-CACHE_BUSTING=true         # Always append ?v=mtime to URLs
-NODE_ENV=development       # Enables cache busting by default
-DEBUG=1                    # Enable debug logging
-```
+### Code Review Checklist
+- [ ] TypeScript types correct
+- [ ] Error handling implemented
+- [ ] Tests pass
+- [ ] Documentation updated
+- [ ] Performance considered
+- [ ] Security reviewed
 
-### Debug Commands
-```bash
-# Check memory diagnostics
-curl http://localhost:3000/api/debug/memory
+## Resources
 
-# Test temp variations
-npm run test:temp-variations
+### Documentation
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Tailwind CSS](https://tailwindcss.com/docs)
+- [OpenAI API](https://platform.openai.com/docs)
+- [TypeScript Handbook](https://www.typescriptlang.org/docs/)
 
-# Regenerate thumbnails
-node scripts/regenerate-thumbnails.js --check-black
-```
-
-Remember: **Always use `npm run dev` to prevent "Generate 4" issues!**
+### Tools
+- VS Code with TypeScript extension
+- React DevTools browser extension
+- Tailwind CSS IntelliSense
+- ESLint and Prettier extensions
